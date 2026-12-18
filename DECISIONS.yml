@@ -226,8 +226,9 @@ decisions:
       link: "records/agent-010-decision-single-field.md"
       sub_decisions:
         - id: agent-010-1-decision-single-field-length
-          decision: Keep each decision field concise while allowing up to about three lines when the binding constraint needs extra clarity. This preserves scanability without forcing semantic split across multiple fields.
+          decision: Decompose each decision into the smallest independently binding constraints, keeping each node concise and limited to one rule. Add sub-decisions and nesting levels without a fixed count or depth limit; fail promotion if separate constraints are bundled or the hierarchy is artificially capped.
           status: "✅️Implementation Approved"
+          link: "records/agent-016-decision-granularity.md"
 
     - id: agent-013-discussion-record-boundaries
       decision: Keep each DOD discussion record focused on one cohesive decision theme and add explicit split guidance to the record template and discussion skill. Start a new discussion ID at an independent decision boundary or when the record reaches the practical size signal, while preserving append-only history and prior-record references.

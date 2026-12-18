@@ -226,8 +226,9 @@ decisions:
       link: "records/agent-010-decision-single-field.md"
       sub_decisions:
         - id: agent-010-1-decision-single-field-length
-          decision: 各 decision は簡潔さを保ちつつ、拘束内容の明確化が必要な場合のみ 3 行程度まで記述を許可する. これにより、一覧性を維持しながら意味を複数フィールドに分断せずに済む。
+          decision: 各 decision を独立して拘束力を持つ最小単位に分解し、各ノードを簡潔な1ルールに保つ。サブ決定の個数と入れ子の深さに固定上限を設けない。別々の拘束条件をまとめたり、階層に恣意的な上限を設けたりした場合は昇格を不合格とする。
           status: "✅️Implementation Approved"
+          link: "records/agent-016-decision-granularity.md"
 
     - id: agent-013-discussion-record-boundaries
       decision: 各 DOD discussion record を1つのまとまった意思決定テーマに絞り、record template と discussion skill に明示的な分割指示を加える. 独立した意思決定の境界、または記録が実務上のサイズ目安に達した時点で新しい discussion ID を使い、追記専用履歴と前の記録への参照を保つ。

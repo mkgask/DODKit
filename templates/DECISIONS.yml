@@ -21,7 +21,8 @@ decisions:
     - # Required. Use a stable ID such as {category}-{sequence}-{shortname}.
       id: category-001-short-name
       # Required. Use one decision field that keeps name and binding content together.
-      # Keep it concise and scannable; up to about 3 lines when needed.
+      # Decompose constraints into the smallest independently binding decision nodes.
+      # Keep each node concise and limited to one rule; add sub-decisions at any count and depth needed.
       decision: Describe the decision and its current binding constraint in one field
       # Optional. Prefer one of the default statuses below.
       # - ⚠️Discussion In Progress
