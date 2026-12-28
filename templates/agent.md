@@ -89,6 +89,7 @@ Before reporting completion:
 
 ## Version Control Rules
 - When the project uses version control, work in a branch named for the implementation scope and include the related discussion ID or primary decision ID when useful.
+- Whenever you create a branch, report that you created it and include its name.
 - Merge only when the relevant validation passes and the affected decision statuses are finalized according to the project's workflow.
 
 ## Communication Contract
