@@ -2,8 +2,8 @@
 # DOD（決定指向開発）用の現在有効な決定事項一覧テンプレート（可変）
 # このファイルを、現在有効なプロジェクト決定と実装拘束条件の正本として扱います。
 # 人間が一覧を素早く走査できるよう、既定の決定形は軽く保ちます。
-# 背景、トレードオフ、却下案、調査メモは records/{discussion-id}.md に記録します。
-# records/{discussion-id}.md は議論履歴専用です。
+# 背景、トレードオフ、却下案、調査メモは既定で .dodkit/records/{discussion-id}.md に記録し、明示 link で別パスを使えます。
+# 議論 record ファイルは履歴専用です。
 # 更新が前提になる項目（status、残作業、後で更新するアクション項目）を置いてはいけません。
 # 決定契約は、現在の実装を拘束するときだけこのファイルに明示します。
 # 契約の完全性は関連する決定集合全体で確保します。各ノードは1ルールに保ち、
@@ -11,10 +11,10 @@
 
 version: "1.0"
 # 任意。同一プロジェクトの決定シャードを明示列挙します。ファイル名から自動探索しません。
-# DECISIONS.<area>.yml を使い、必要なら DECISIONS.<area>.<topic>.yml まで分割します。
+# 少数ならこのファイルの隣に置き、増えたら .dodkit/decisions/ にまとめられます。
 # decision_files:
-#   - DECISIONS.feature.yml
-#   - DECISIONS.infrastructure.yml
+#   - .dodkit/decisions/DECISIONS.feature.yml
+#   - .dodkit/decisions/DECISIONS.infrastructure.yml
 decisions:
 
   # このカテゴリ名は、関連する決定事項をまとめる関心領域またはドメイン名に置き換えます。
@@ -37,7 +37,7 @@ decisions:
       # ⛔️On Hold や ⛔️Cancelled は本当に必要な場合だけ使います。
       status: "⚠️Discussion In Progress"
       # 任意。1つの議論から生まれた決定群であれば、その議論履歴ファイルを指します。
-      link: "records/category-001-discussion-topic.md"
+      link: ".dodkit/records/category-001-discussion-topic.md"
       # 任意。独立して拘束力を持つルールや契約詳細ごとに子決定を追加します。
       # 不変条件、非目標、受け入れ条件、失敗条件は例であり、各親に必須の集合ではありません。
       # 親は全体意図だけに保ちます。
@@ -54,7 +54,7 @@ decisions:
   #   - id: feature-001-profile-editing
   #     decision: ユーザーは自分のプロフィールを編集できる
   #     status: "⚠️Implementing"
-  #     link: "records/feature-001-profile-editing.md"
+  #     link: ".dodkit/records/feature-001-profile-editing.md"
   #     sub_decisions:
   #       - id: feature-001-1-editable-fields
   #         decision: API とフォームは同じ定義済みフィールド集合を編集できる

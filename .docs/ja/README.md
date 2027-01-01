@@ -87,7 +87,7 @@ DODKit は、DOD の決定、議論、実装、検証のワークフローを管
 ### 中核となる考え方
 
 - `DECISIONS.yml` は、現在有効な決定事項と実装拘束条件の正本入口。
-- `records/{discussion-id}.md` は、背景・調査・トレードオフ・代替案などの不変な議論履歴。
+- `.dodkit/records/{discussion-id}.md` は、背景・調査・トレードオフ・代替案などの不変な議論履歴に対する DODKit の既定配置。適用対象を所有する `DECISIONS.yml` と同じ階層に置き、明示的な決定 `link` で別パスを使うこともできる。
 
 この分離により、必要なときは議論の全体像を参照しつつ、普段は過去履歴を広く読み直さずに次の決定を進めやすくなります。
 
@@ -98,13 +98,13 @@ DODKit は、DOD の決定、議論、実装、検証のワークフローを管
 ```yaml
 version: "1.0"
 decision_files:
-  - DECISIONS.feature.yml
-  - DECISIONS.infrastructure.yml
+  - .dodkit/decisions/DECISIONS.feature.yml
+  - .dodkit/decisions/DECISIONS.infrastructure.yml
 decisions:
   # 横断的なプロジェクト決定はここに置く。
 ```
 
-1つのシャードが走査しにくくなったら、`DECISIONS.feature.profile.yml` のようにより具体的な名前へ分割できます。DODKit は `DECISIONS.yml` に明示列挙されたパスだけを読み、ファイル名やディレクトリ構成から glob や推測を行いません。列挙されたファイルは1つのプロジェクト全体の決定集合を構成するため、全ファイルが存在し、decision ID はファイル間でも一意である必要があります。横断的な決定は root ファイル、カテゴリ固有の決定はその関心を所有する shard に置きます。追加のディレクトリスコープ決定は別の挙動であり、明示的なプロジェクト決定を必要とします。
+1つのシャードが走査しにくくなったら、`DECISIONS.feature.profile.yml` のようにより具体的な名前へ分割できます。少数なら所有する `DECISIONS.yml` の隣に置き、ファイル群が増えたら `.dodkit/decisions/` を任意の集約先として使えます。DODKit は `DECISIONS.yml` に明示列挙されたパスだけを読み、ファイル名やディレクトリ構成から glob や推測を行いません。列挙されたファイルは1つのプロジェクト全体の決定集合を構成するため、全ファイルが存在し、decision ID はファイル間でも一意である必要があります。横断的な決定は root ファイル、カテゴリ固有の決定はその関心を所有する shard に置きます。追加のディレクトリスコープ決定は別の挙動であり、明示的なプロジェクト決定を必要とします。
 
 ### 強み、限界、適した用途
 

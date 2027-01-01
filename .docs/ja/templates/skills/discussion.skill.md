@@ -1,6 +1,6 @@
 ---
 name: discussion
-description: 'Run the DOD discussion step. Use for scoping a discussion ID, reviewing active decisions, taking a bounded broad scan across the affected landscape, narrowing to focus areas, and appending discussion history to records/{discussion-id}.md before discussion-validation and decision promotion.'
+description: 'Run the DOD discussion step. Use for scoping a discussion ID, reviewing active decisions, taking a bounded broad scan, narrowing focus areas, and appending history to the linked discussion record before validation and promotion.'
 user-invocable: false
 ---
 
@@ -8,10 +8,10 @@ user-invocable: false
 
 ## 目的
 このスキルは Gate A の手順 1、すなわち discussion のために使う。
-役割は、現在の決定ランドスケープを意図的に広めだが境界付きで把握し、その後に重要な焦点領域へ絞り込み、その履歴を `records/{discussion-id}.md` に記録することであり、決定昇格より先にそれを行う。
+役割は、現在の決定ランドスケープを意図的に広めだが境界付きで把握し、その後に重要な焦点領域へ絞り込み、その履歴を link された議論 record に記録することであり、決定昇格より先にそれを行う。DODKit の既定: `.dodkit/records/{discussion-id}.md`。
 
 ## 文書の所有権
-結論を書く前に、どの文書がその内容を所有するかを分類する。プロジェクト固有の実装拘束条件は、root `DECISIONS.yml` と明示された `decision_files` から解決した集合内の適用対象ファイルを正本とし、理由と履歴は `records/{discussion-id}.md` に残し、同じ拘束条件を `AGENTS.md`、`PRINCIPLES.md`、`DOD.md`、`README.md`、または skill files にコピーしない。これらの文書は、それぞれの運用上または説明上の役割のために固有の内容が必要な場合に限って更新する。
+結論を書く前に、どの文書がその内容を所有するかを分類する。プロジェクト固有の実装拘束条件は、root `DECISIONS.yml` と明示された `decision_files` から解決した集合内の適用対象ファイルを正本とし、理由と履歴は link された議論 record に残し、同じ拘束条件を `AGENTS.md`、`PRINCIPLES.md`、`DOD.md`、`README.md`、または skill files にコピーしない。これらの文書は、それぞれの運用上または説明上の役割のために固有の内容が必要な場合に限って更新する。
 
 ## 必須入力
 - 議論 ID
@@ -32,7 +32,7 @@ user-invocable: false
 4. 更新前に記録の境界を確認する。
    1つの記録は1つのまとまった意思決定テーマに絞る。独立した質問、コンポーネント、またはフォローアップが現れたら、無関係な履歴を延長せず、新しい `discussion-id` の記録を開始して前の記録を参照する。現在の記録が概ね10エントリまたは1,000語に達したら、自然な区切りで閉じて新しい記録へ続けることを優先する。これはレビュー可能性のためのヒューリスティックであり、強制上限ではない。
 5. 議論記録を更新する。
-   `records/{discussion-id}.md` がなければ `.dodkit/templates/discussion-record.md` から作成し、既にあれば EOF にだけ追記する。
+   既存の明示 record link があればそれに従う。なければ、適用対象の所有 `DECISIONS.yml` と同じ階層の `.dodkit/records/{discussion-id}.md` を既定とし、`.dodkit/templates/discussion-record.md` から作成する。既存ファイルには EOF にだけ追記する。
 6. 現時点の状態を簡潔に記録する。
    なぜ今議論するのか、広めのスキャンで得た実質的な発見、選んだ焦点領域、現時点の結論、昇格が保留かどうかを残す。
 7. 次の検証対象を明示する。
@@ -50,7 +50,7 @@ user-invocable: false
 - record は追記専用とし、更新前提の追跡フィールドを入れない。
 
 ## 完了条件
-- `records/{discussion-id}.md` が存在し、最新の議論エントリが入っている。
+- link された議論 record が存在し、最新の議論エントリが入っている。
 - 影響ランドスケープが、焦点領域の選択を正当化できる程度には広く確認されている。
 - 現時点の結論が検証できる粒度で明示されている。
 - 焦点領域、明示的な除外、主要な不確実性が記録上で見える。

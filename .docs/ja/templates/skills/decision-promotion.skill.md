@@ -12,7 +12,7 @@ user-invocable: false
 
 ## 必須入力
 - 議論 ID
-- `records/{discussion-id}.md` にある最新の検証済み結論
+- link された議論 record の最新の検証済み結論。DODKit の既定: `.dodkit/records/{discussion-id}.md`
 - 解決済み決定集合上の現在の対象決定と status
 - 検証済み shard manifest と各関心を所有するファイル
 - discussion-validation が列挙した promotion targets
@@ -23,11 +23,11 @@ user-invocable: false
 2. 正しい decision shape を選ぶ。
    承認された各拘束条件を、独立して拘束力を持つ最小の decision node に分解する。各ノードを簡潔な1つの拘束ルールに保ち、ノード数を減らすために別々の拘束条件をまとめない。必要な個数・階層深さの sub-decision を追加し、個数や深さに固定上限を設けない。ただし、拘束条件を独立した意味が失われるほど細分化しない。説明内容は `decision` 単一フィールドへ集約する。
 3. 新たに binding になったルールをすべて昇格する。
-   検証済み結果から、実装に効く拘束条件を解決済み集合内の所有ファイルへ移す。横断ルールは root `DECISIONS.yml`、カテゴリ固有ルールは明示列挙済み shard に置く。active rules を `records/{discussion-id}.md` にだけ残さない。
+   検証済み結果から、実装に効く拘束条件を解決済み集合内の所有ファイルへ移す。横断ルールは root `DECISIONS.yml`、カテゴリ固有ルールは明示列挙済み shard に置く。active rules を link された議論 record にだけ残さない。
 4. decision contract を決定集合レベルで充足させる。
    次の実装判断に必要な独立拘束ルールを関連する決定集合ですべて扱う。invariants、non-goals、acceptance criteria、failure criteria は4部構成ではなく確認対象の例として扱い、独立して拘束力を持つルールは親ノードへまとめず、各々を簡潔な独立ノードとして昇格する。
 5. status と linkage を更新する。
-   影響対象の決定 status を適切な議論状態または実装状態へ進め、正しい `link` が `records/{discussion-id}.md` を指していることを確認する。
+   影響対象の決定 status を適切な議論状態または実装状態へ進め、正しい `link` が実際の議論 record を指していることを確認する。明示 link を維持し、DODKit の既定: `.dodkit/records/{discussion-id}.md`。
 6. promotion coverage を確認する。
    広い履歴を読み直さなくても、別の実装者が次の変更を正しく進められるだけの決定集合になっているかを確かめる。
 7. 昇格結果を報告する。

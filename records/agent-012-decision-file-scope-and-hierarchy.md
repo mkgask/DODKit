@@ -77,3 +77,24 @@ Append rules:
 - Current conclusion: The implementation matches agent-012-6 and agent-012-7. Small projects can remain single-file, while growing projects can split early by explicit category ownership without auto-discovery or ambiguous hierarchy. Both decisions are approved for implementation use.
 - Promotion to DECISIONS.yml: implementation approved -> agent-012-6-explicit-category-shards, agent-012-7-shard-validation
 - Evidence / references (optional): `bash tests/install.test.sh`; Ruby YAML parse of both DECISIONS templates; targeted manifest and no-auto-discovery checks; `git diff --check`.
+
+### Entry 0008 (2027-01-01)
+- Why now: The DOD method still names `records/{discussion-id}.md` directly, while the DODKit template assumes a workspace-root `records/` directory. Once category shards are used, decision files may also clutter decision-owning directories unless DODKit provides an optional consolidated location.
+- Findings / trade-offs: DOD should own record semantics and explicit links, not a physical path. DODKit already installs managed assets under `.dodkit`, making `.dodkit/records/` a natural default for append-only history that does not need frequent discovery. For decision shards, `.dodkit/decisions/` is an optional consolidation location when the number of shard files grows; root or app-level `DECISIONS.yml` remains the active baseline, and a few `DECISIONS.*.yml` files may stay beside that baseline if that is clearer. Every actual shard remains explicitly listed through `decision_files`, and record links resolve from the decision file that owns them.
+- Current conclusion: Candidate direction: move the concrete `records/` path from DOD to DODKit defaults. DODKit defaults new records to the nearest owning scope's `.dodkit/records/`, and permits explicitly listed shards under `.dodkit/decisions/` without requiring that location. Preserve adjacent `DECISIONS.*.yml` as a valid small-layout option.
+- Promotion to DECISIONS.yml: pending discussion validation
+- Evidence / references (optional): DOD.md physical-path references; templates/agent.md and five skills; installed `.dodkit/templates/discussion-record.md`; agent-012 shard decisions.
+
+### Entry 0009 (2027-01-01)
+- Why now: Validate the candidate DOD/DODKit placement split against the root baseline, directory scopes, and explicit shard manifest.
+- Findings / trade-offs: The split keeps DOD layout-neutral because DOD only requires linkable discussion history. DODKit gains a stable hidden-data convention without making `.dodkit` the only valid place: explicit links may override record location and explicit `decision_files` paths may target either `.dodkit/decisions/` or adjacent files. The nearest applicable decision scope supplies the default so an app-level `DECISIONS.yml` can use its own `.dodkit/records/`. Same-project category shards share the owning root scope's record set. Existing repositories can retain explicit legacy paths rather than being migrated implicitly.
+- Current conclusion: Discussion validation passes. Promote two DODKit placement rules, then update DOD.md to remove fixed physical paths and update templates, examples, skills, and README to use `.dodkit/records/` and optional `.dodkit/decisions/` defaults.
+- Promotion to DECISIONS.yml: promote -> agent-012-8-dodkit-record-location, agent-012-9-optional-dodkit-decision-store
+- Evidence / references (optional): Entry 0008; agent-012-1 through agent-012-7; DOD layout independence; DODKit installer-managed `.dodkit/templates/` convention.
+
+### Entry 0010 (2027-01-01)
+- Why now: Record implementation and closeout validation for DODKit's `.dodkit` placement defaults.
+- Findings / trade-offs: DOD.md no longer hardcodes a physical records path and requires only a linkable discussion record. DODKit templates default new records to `.dodkit/records/` beside the applicable owning decision scope while preserving explicit links to legacy or alternate paths. The optional `.dodkit/decisions/` store is documented for growing shard sets, while a few shards may remain adjacent to their owning `DECISIONS.yml`. Agent, five skills, README, and decision templates are synchronized in English and Japanese without enabling directory-scope behavior implicitly.
+- Current conclusion: The implementation matches agent-012-8 and agent-012-9. Existing explicit record paths remain valid, and DODKit defaults do not become mandatory physical locations. Both decisions are approved.
+- Promotion to DECISIONS.yml: implementation approved -> agent-012-8-dodkit-record-location, agent-012-9-optional-dodkit-decision-store
+- Evidence / references (optional): `bash tests/install.test.sh`; Ruby YAML parsing; targeted absence/presence checks for physical paths, explicit links, `.dodkit/records/`, and `.dodkit/decisions/`; `git diff --check`.

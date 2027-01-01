@@ -18,7 +18,7 @@ DOD solves this by separating active decisions from discussion history and by ma
 
 Another part of the motivation is that the source of specification is rarely explicit at the start.
 It often exists as tacit understanding distributed across people, constraints, context, and prior discussion.
-DOD is a way to turn that tacit source into explicit decisions (in `DECISIONS.yml`) and explicit rationale/history (in `records/{discussion-id}.md`), so implementation can proceed from a shared and inspectable basis.
+DOD turns that tacit source into explicit decisions in the active decision set and explicit rationale in linked discussion-record files, so implementation can proceed from a shared and inspectable basis.
 
 ## Applicability and Scope
 
@@ -68,7 +68,7 @@ In the discussion phase, the team investigates, records discussion history, vali
 **Discussion Phase** (until the relevant decisions for the current discussion scope are explicit)
 - Repeat investigation, research, questions, and discussion until the active constraints for the current scope are explicit.
 - A practical order inside this phase is: 1. discussion, 2. discussion-validation, 3. decision promotion.
-- Always write the discussion history to `records/{discussion-id}.md` first, then validate whether the recorded direction still fits the original purpose and active constraints, and then promote the resulting active decisions to `DECISIONS.yml`.
+- Always write the discussion history to its linked discussion-record file first, then validate whether the recorded direction still fits the original purpose and active constraints, and then promote the resulting active decisions to the resolved decision set.
 - Do not enter implementation until the relevant decisions and decision contracts are explicit in `DECISIONS.yml`.
 
 **Implementation Phase** (until the relevant validation passes)
@@ -85,7 +85,7 @@ They must be explicit to the degree necessary to keep implementation from drifti
 
 Discussion record files exist to preserve history and supporting context. They are not the canonical place for current implementation constraints.
 
-If contract details need their own active rule, split them into multiple decision objects or sub-decisions rather than leaving the contract only in `records/{discussion-id}.md`.
+If contract details need their own active rule, split them into multiple decision objects or sub-decisions rather than leaving the contract only in a discussion-record file.
 
 The relevant decision set must be complete enough to keep the next implementation decision correct. Completeness belongs to the set of decision objects and sub-decisions as a whole, not to every individual node.
 
@@ -99,14 +99,14 @@ DOD is realized through the following two document types:
 
 Use this classification rule before writing either file:
 - If the information is needed for the next implementation decision, store it in `DECISIONS.yml`
-- If the information explains the discussion, research, or trade-offs from which decisions emerged, store it in `records/{discussion-id}.md`
-- If information in a discussion record later becomes a binding condition for implementation, promote it into `DECISIONS.yml` as a decision object or sub-decision
+- If the information explains the discussion, research, or trade-offs from which decisions emerged, store it in the linked discussion-record file
+- If information in a discussion record later becomes a binding condition for implementation, promote it into the resolved decision set as a decision object or sub-decision
 
 Examples:
-- Scope boundaries, non-goals, invariants, acceptance criteria, and failure criteria belong in `DECISIONS.yml`
-- Interfaces, target environments, selected technologies, paths, naming rules, compatibility requirements, and other implementation constraints belong in `DECISIONS.yml`
-- Reasons, rejected alternatives, research notes, trade-offs, and discussion history belong in `records/{discussion-id}.md`
-- Open questions, investigation notes, and comparison notes can stay in `records/{discussion-id}.md` until they become active constraints, then they must be promoted to `DECISIONS.yml`
+- Scope boundaries, non-goals, invariants, acceptance criteria, and failure criteria belong in the active decision set
+- Interfaces, target environments, selected technologies, paths, naming rules, compatibility requirements, and other implementation constraints belong in the active decision set
+- Reasons, rejected alternatives, research notes, trade-offs, and discussion history belong in linked discussion-record files
+- Open questions, investigation notes, and comparison notes can stay in discussion records until they become active constraints, then they must be promoted to the decision set
 
 Operational rule:
 1. If this information were missing from `DECISIONS.yml`, could another implementer make the next change correctly without reading records?
@@ -130,7 +130,8 @@ If the answer suggests that implementation could drift, the safe default is to s
 - A parent decision can point to the shared discussion record for one discussion or research thread, and sub-decisions can inherit that `link` unless they need a different record.
 - Decision objects can be nested up to 5 levels, though 3 levels is usually enough.
 
-**Discussion Record File (`records/{discussion-id}.md`)**: immutable, discussion history only
+**Discussion Record File**: immutable, discussion history only
+- The physical location is defined by the project or toolkit; the active decision set must provide an explicit link or equivalent location reference.
 - **This file is discussion history only — it is not a specification document, design document, or operational playbook**
 - It stores the background, investigation, trade-offs, alternatives, and discussion process behind one discussion or research thread.
 - It is append-only: new observations can be appended as they emerge, but existing entries are not rewritten to track progress.

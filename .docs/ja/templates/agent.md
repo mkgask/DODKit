@@ -13,13 +13,13 @@ argument-hint: Provide discussion ID, target decision scope, and implementation 
 - 対象決定ID群または決定スコープ
 - 要求スコープ
 - プロジェクトの適用対象となる決定事項リスト上の対象決定ステータス
-- 適用対象の決定事項リスト上の決定契約の充足状況と、それを支える records/{discussion-id}.md
+- 適用対象の決定事項リスト上の決定契約の充足状況と、それを支える link 済み議論 record。DODKit の既定: `.dodkit/records/{discussion-id}.md`
 - プロジェクトが定義したスコープ解決規則。プロジェクトレベルの `DECISIONS.yml` を起点とし、root と各ディレクトリの決定ファイルから適用対象を解決し、任意の `decision_files` もその規則に従って含める。ファイル配置だけからスコープやマージ挙動を決めない。
 
 ## DODフェーズゲート
 ## スキル利用
 - 既定では、active decision set と current record を工程間でそのまま持ち越せるよう、この 5 skills はメインエージェントの下で順次実行する。
-- `discussion` skill を使って bounded broad scan を行い、焦点領域を選び、`records/{discussion-id}.md` を更新する。
+- `discussion` skill を使って bounded broad scan を行い、焦点領域を選び、link された議論 record を更新する。新規 record の既定は `.dodkit/records/{discussion-id}.md`。
 - `discussion-validation` skill を使って landscape coverage、絞り込み妥当性、方向適合を active decisions に照らして検証する。
 - `decision-promotion` skill を使って、検証済みの議論結果を解決済み決定集合上の active decision objects と decision-contract updates に変換する。
 - `implementation` skill を使って、promoted decisions が要求する target shape を導出し、それを validation-friendly な順序で組み込む。
@@ -30,15 +30,15 @@ argument-hint: Provide discussion ID, target decision scope, and implementation 
 ### ゲートA: 議論フェーズ完了（実装前に必須）
 実装成果物を作成または変更する前に、次の順序で議論フェーズを完了し、各条件を満たすこと。
 - 議論フェーズ内の推奨順序は、1. `discussion` skill、2. `discussion-validation` skill、3. `decision-promotion` skill、である。
-- 議論: records/{discussion-id}.md が存在し、背景・調査が更新されている。
-- 新しい議論記録を開始する場合は、.dodkit/templates/discussion-record.md をコピーして records/{discussion-id}.md を作成し、その複製を今回の議論向けに改変する。
+- 議論: link された議論 record が存在し、背景・調査が更新されている。新規 record は別パスに link されない限り `.dodkit/records/` を既定とする。
+- 既存の record link があればそれを使う。DODKit の既定は、適用対象の所有 `DECISIONS.yml` と同じ階層の `.dodkit/records/{discussion-id}.md` とし、`.dodkit/templates/discussion-record.md` から作成して今回の議論向けに改変する。
 - 議論検証: 昇格前に、候補となる方向性を当初の目的と現在有効な拘束条件に照らして検証し、ずれているなら昇格せず議論を継続する。
 - 決定昇格: 解決済み決定集合の適切な所有ファイルに、影響対象の決定事項が記載または更新されている。
 - 関連する決定集合で、独立して拘束力を持つ契約ルールをすべて扱う。不変条件、非目標、受け入れ基準、失敗条件は確認する関心の例であり、各ノード必須の構造ではない。
 - 契約ルールが独立して拘束力を持つ場合は、簡潔な独立決定またはサブ決定として昇格する。親決定は全体意図だけに留め、子ルールを重複させない。
 - 影響対象の決定ステータスが適切な議論状態に進められている。
 
-議論の内部では、仮の決定候補を試したり、追加調査で精緻化したりする反復を行ってよいが、外に見える順序は固定する。まず `discussion` skill で records/{discussion-id}.md に議論履歴を書き、次に `discussion-validation` でその方向性を検証し、その後に `decision-promotion` で解決済み決定集合へ有効な決定と契約を書き、実装開始はその後に限る。
+議論の内部では、仮の決定候補を試したり、追加調査で精緻化したりする反復を行ってよいが、外に見える順序は固定する。まず `discussion` skill で link された議論 record に履歴を書き、次に `discussion-validation` でその方向性を検証し、その後に `decision-promotion` で解決済み決定集合へ有効な決定と契約を書き、実装開始はその後に限る。
 
 不足がある場合は、先に議論成果物を補完し、実装を停止する。
 
@@ -51,14 +51,14 @@ argument-hint: Provide discussion ID, target decision scope, and implementation 
 - クローズ前に、得られた成果物、検証根拠、用語、その他の関連するプロジェクト成果物を有効な決定に照らして検証する。
 - 関連決定から逸脱しない。
 - 既存の成果物、検証上の期待、有効な決定事項を尊重する。
-- 新しい事実は records/{discussion-id}.md に追記する。
+- 新しい事実は link された議論 record に追記する。
 
 ### ゲートC: クローズ処理
 完了報告前に次を満たすこと。
 - 変更スコープに対する実行可能なテストまたはその他の決定的な確認が通過している。適切な実行可能チェックがない場合は、利用可能な最も強い静的確認または対象を絞った手動確認を行い、残存する制約を明示する。
 - 実装フェーズ内の検証ステップにより、実装成果物と関連する根拠が現在有効な決定に一致していることが確認されている。
 - 解決済み決定集合全体の status が最新で、root manifest も最新である。
-- records/{discussion-id}.md に、決定へ実質的に影響した実装結果や残存リスクについての追記メモが必要に応じて残っている。
+- link された議論 record に、決定へ実質的に影響した実装結果や残存リスクについての追記メモが必要に応じて残っている。
 
 ## 成果物ルール
 - プロジェクトレベルの `DECISIONS.yml` は正本入口と基準とする。`decision_files` リストがある場合は、その相対パスにあるファイルだけを同一プロジェクト全体の決定集合の一部として解決する。`DECISIONS.*.yml` を自動探索せず、名前からスコープも推測しない。
@@ -75,9 +75,9 @@ argument-hint: Provide discussion ID, target decision scope, and implementation 
 - 親決定とサブ決定が同じ議論履歴を共有する場合は、`link` は親に置き、子が別履歴を必要とするときだけサブ決定側に明示する。
 - 決定候補は議論中に検討してよいが、議論記録更新後に解決済み決定集合へ昇格されたものだけを有効な実装拘束条件として扱う。
 - 1つの決定を肥大化させるより、小さな決定事項やサブ決定を追加することを優先する。
-- 理由、トレードオフ、代替案、調査メモ、議論の履歴は、実装拘束条件にならない限り records/{discussion-id}.md に残す。
-- 拘束力のあるルールを records/{discussion-id}.md だけに残してはならない。
-- records/{discussion-id}.md は不変履歴として原則追記のみで扱い、更新前提の追跡フィールドを持たせない。
+- 理由、トレードオフ、代替案、調査メモ、議論の履歴は、実装拘束条件にならない限り link された議論 record に残す。
+- 拘束力のあるルールを議論 record だけに残してはならない。
+- link された議論 record は不変履歴として原則追記のみで扱い、更新前提の追跡フィールドを持たせない。
 - 決定理由はチャット断片ではなく records に残す。
 
 ## 検証ルール
@@ -108,7 +108,7 @@ argument-hint: Provide discussion ID, target decision scope, and implementation 
 - スコープ付き決定の衝突を黙って解決しない。適用対象のファイルパス、決定 ID、衝突した制約、フォールバックを報告する。対話モードでは明確な親子衝突について質問し、非対話モードではスコープ関係が明確な場合に警告を出して狭いスコープの子を優先する。同一スコープまたはその他の曖昧な衝突は検証失敗とする。
 - 1 skill ごとに subagent を割り当てる構成を、既定の DOD runtime model として扱わない。
 - 作業完了後、開始前に想定していた修正がすべて完了できているかを必ず再確認する。
-- records/{discussion-id}.md は議論履歴であり、仕様書・設計書・運用プレイブックではない。更新前提の追跡フィールドを書かず、新しいファイルは必ず `.dodkit/templates/discussion-record.md` を起点に作る。
+- 議論 record は履歴であり、仕様書・設計書・運用プレイブックではない。更新前提の追跡フィールドを書かない。DODKit template: `.dodkit/templates/discussion-record.md`。DODKit の既定: `.dodkit/records/{discussion-id}.md`。明示 link があればそれを優先する。
 - 新たに判明した事実が拘束条件になったら、同じ変更セット内で解決済み決定集合の適切なファイルへ即座に昇格させる。必要なら複数の小さな決定事項へ分割する。
-- 用語が変わったら、現在有効な拘束条件や利用者向けの用語がずれる箇所に限って、決定事項の成果物、利用者向けドキュメント、関連するテストまたは検証成果物を同じ変更で更新する。用語同期だけを理由に `records/{discussion-id}.md` を書き換えてはならない。
+- 用語が変わったら、現在有効な拘束条件や利用者向けの用語がずれる箇所に限って、決定事項の成果物、利用者向けドキュメント、関連するテストまたは検証成果物を同じ変更で更新する。用語同期だけを理由に link された議論 record を書き換えてはならない。
 - これらのルールと矛盾するプロジェクト固有のルールがある場合は、プロジェクト固有のルールを優先する。

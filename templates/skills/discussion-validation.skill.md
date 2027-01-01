@@ -12,7 +12,7 @@ Its job is to perform the pre-promotion audit that confirms the proposed directi
 
 ## Required Inputs
 - Discussion ID
-- The latest entry in `records/{discussion-id}.md`
+- The latest entry in the linked discussion record; DODKit default: `.dodkit/records/{discussion-id}.md`
 - Current target decisions and contracts in the set resolved from root `DECISIONS.yml` and its explicit `decision_files` list
 - Original objective and requested scope
 

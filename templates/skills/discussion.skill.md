@@ -1,6 +1,6 @@
 ---
 name: discussion
-description: 'Run the DOD discussion step. Use for scoping a discussion ID, reviewing active decisions, taking a bounded broad scan across the affected landscape, narrowing to focus areas, and appending discussion history to records/{discussion-id}.md before discussion-validation and decision promotion.'
+description: 'Run the DOD discussion step. Use for scoping a discussion ID, reviewing active decisions, taking a bounded broad scan, narrowing focus areas, and appending history to the linked discussion record before validation and promotion.'
 user-invocable: false
 ---
 
@@ -8,10 +8,10 @@ user-invocable: false
 
 ## Purpose
 Use this skill for Gate A step 1: discussion.
-Its job is to build an intentionally broad but bounded view of the current decision landscape, then narrow to the focus areas that matter most, and record that history in `records/{discussion-id}.md` before any decision promotion.
+Its job is to build an intentionally broad but bounded view of the current decision landscape, then narrow to the focus areas that matter most, and record that history in the linked discussion record before any decision promotion. DODKit default: `.dodkit/records/{discussion-id}.md`.
 
 ## Document Ownership
-Before writing a conclusion, classify its document role. Keep each project-specific binding constraint in the applicable decision file within the set resolved from root `DECISIONS.yml` and its explicit `decision_files` manifest, keep rationale and history in `records/{discussion-id}.md`, and do not copy the same constraint into `AGENTS.md`, `PRINCIPLES.md`, `DOD.md`, `README.md`, or skill files; update those documents only when their own operational or explanatory roles require distinct content.
+Before writing a conclusion, classify its document role. Keep each project-specific binding constraint in the applicable decision file within the set resolved from root `DECISIONS.yml` and its explicit `decision_files` manifest, keep rationale and history in the linked discussion record, and do not copy the same constraint into `AGENTS.md`, `PRINCIPLES.md`, `DOD.md`, `README.md`, or skill files; update those documents only when their own operational or explanatory roles require distinct content.
 
 ## Required Inputs
 - Discussion ID
@@ -32,7 +32,7 @@ Before writing a conclusion, classify its document role. Keep each project-speci
 4. Check the record boundary before updating it.
    Keep one record focused on one cohesive decision theme. If an independent question, component, or follow-up appears, start a new record with a new `discussion-id` and reference the prior record instead of extending unrelated history. When the current record reaches roughly 10 entries or 1,000 words, prefer closing it at a natural boundary and continuing in a new record; treat this as a reviewability heuristic rather than a hard limit.
 5. Update the discussion record.
-   If `records/{discussion-id}.md` does not exist, create it from `.dodkit/templates/discussion-record.md`. Otherwise append at EOF only.
+   Follow an existing explicit record link when present. Otherwise use the DODKit default, `.dodkit/records/{discussion-id}.md`, beside the applicable owning `DECISIONS.yml`; create it from `.dodkit/templates/discussion-record.md` and append at EOF only after creation.
 6. Record the current state concisely.
    Capture why the discussion is happening now, the broad-scan findings that materially constrain the choice, the selected focus areas, the current conclusion, and whether promotion is still pending.
 7. Make the next validation target explicit.
@@ -50,7 +50,7 @@ Before writing a conclusion, classify its document role. Keep each project-speci
 - Keep records append-only and free of mutable tracking fields.
 
 ## Completion Criteria
-- `records/{discussion-id}.md` exists and contains the latest discussion entry.
+- The linked discussion record exists and contains the latest discussion entry.
 - The affected landscape has been scanned broadly enough to justify the chosen focus areas.
 - The current conclusion is explicit enough to validate.
 - Focus areas, explicit exclusions, and major uncertainties are visible in the record.

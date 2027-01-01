@@ -314,6 +314,14 @@ decisions:
           decision: 明示列挙されたシャードは、別の有効な決定でスコープ上の意味を与えない限り、1つのプロジェクト全体の決定集合として解決する. 列挙された全ファイルの存在、集合全体での decision ID 一意性、同一スコープ競合の失敗を検証し、この任意のシャード規約を保留中のディレクトリスコープ階層実行とは分離する。
           status: "✅️Implementation Approved"
           link: "records/agent-012-decision-file-scope-and-hierarchy.md"
+        - id: agent-012-8-dodkit-record-location
+          decision: DOD 自体では議論 record の物理配置を規定しない。DODKit は新規 record の既定を、適用対象の決定所有スコープ内の `.dodkit/records/{discussion-id}.md` とし、明示 link で別パスを使えるようにする。既存の明示 link を暗黙に移動しない。
+          status: "✅️Implementation Approved"
+          link: "records/agent-012-decision-file-scope-and-hierarchy.md"
+        - id: agent-012-9-optional-dodkit-decision-store
+          decision: 明示列挙した決定 shard を任意の集約先 `.dodkit/decisions/` に置けるようにする。少数の shard は所有 DECISIONS.yml の隣へ置いてよい。root やアプリ単位の DECISIONS.yml は基準のままとし、ファイル名からスコープを推測しない。
+          status: "✅️Implementation Approved"
+          link: "records/agent-012-decision-file-scope-and-hierarchy.md"
 
     - id: agent-014-decision-document-ownership
       decision: プロジェクト固有の DOD 実装拘束条件は適用対象の DECISIONS.yml を正本として保ち、その決定文を運用文書や説明文書に重複させない. 理由は records に置き、他文書は固有の内容が必要な場合だけ変更する。

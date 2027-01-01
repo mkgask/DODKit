@@ -78,3 +78,24 @@
 - 現時点の結論: 実装は agent-012-6 と agent-012-7 に一致する。小規模プロジェクトは単一ファイルを維持でき、成長したプロジェクトは自動探索や曖昧な階層なしに明示的なカテゴリ所有で早期分割できる。2決定を実装承認する。
 - DECISIONS.yml への昇格: implementation approved -> agent-012-6-explicit-category-shards、agent-012-7-shard-validation
 - 証拠 / 参照（任意）: `bash tests/install.test.sh`；英日 DECISIONS template の Ruby YAML parse；manifest と非自動探索の対象チェック；`git diff --check`。
+
+### エントリ 0008（2027-01-01）
+- 議論の契機: DOD 本体がなお `records/{discussion-id}.md` を直接指定し、DODKit template も workspace root の `records/` を前提にしているため。カテゴリ shard を使い始めると決定ファイル群が各ディレクトリを圧迫する可能性もある。
+- 発見事項 / トレードオフ: DOD が所有すべきなのは履歴の意味と明示的な link であり、物理パスではない。DODKit は既に管理対象を `.dodkit` 配下へ置いているため、頻繁な探索を要しない追記専用履歴の既定先として `.dodkit/records/` は自然である。決定 shard については数が増えたときだけ `.dodkit/decisions/` へまとめる任意の配置とし、root やアプリ単位の `DECISIONS.yml` は基準として残す。少数の `DECISIONS.*.yml` は見通しがよければ基準ファイルの隣に置ける。実際の shard はすべて `decision_files` で明示し、record link は所有する決定ファイルから解決する。
+- 現時点の結論: 候補方針は、具体的な `records/` パスを DOD から DODKit の既定へ移す。DODKit は新規 record を最も近い所有スコープの `.dodkit/records/` に置き、shard を `.dodkit/decisions/` へ置けるが必須にはしない。隣接した `DECISIONS.*.yml` も小規模構成として有効なままとする。
+- DECISIONS.yml への昇格: discussion validation 待ち
+- 証拠 / 参照（任意）: DOD.md の物理パス参照、templates/agent.md と5 skills、導入済み `.dodkit/templates/discussion-record.md`、agent-012 の shard 決定。
+
+### エントリ 0009（2027-01-01）
+- 議論の契機: 候補となる DOD/DODKit 配置分担を、root baseline、ディレクトリ scope、明示 shard manifest に照らして検証するため。
+- 発見事項 / トレードオフ: この分担なら DOD は link 可能な議論履歴だけを要求するため layout 非依存を保てる。DODKit は安定した隠しデータ配置を得るが、`.dodkit` を唯一の配置にはしない。明示 link で record の場所を上書きでき、明示した `decision_files` path は `.dodkit/decisions/` と隣接ファイルのどちらでもよい。最も近い適用対象の決定 scope が既定を決めるため、アプリ単位 `DECISIONS.yml` は各自の `.dodkit/records/` を使える。同一プロジェクトのカテゴリ shard は所有 root scope の record 集合を共有し、既存リポジトリは明示した旧 path を暗黙に移動させない。
+- 現時点の結論: discussion validation は通過。DODKit の配置ルールを2つ昇格し、DOD.md から固定物理パスを除き、template、例、skill、README を `.dodkit/records/` と任意の `.dodkit/decisions/` 既定へ更新する。
+- DECISIONS.yml への昇格: promote -> agent-012-8-dodkit-record-location、agent-012-9-optional-dodkit-decision-store
+- 証拠 / 参照（任意）: エントリ 0008；agent-012-1 から agent-012-7；DOD の layout 非依存；DODKit installer 管理の `.dodkit/templates/` 規約。
+
+### エントリ 0010（2027-01-01）
+- 議論の契機: DODKit の `.dodkit` 配置既定に関する実装と closeout validation を記録するため。
+- 発見事項 / トレードオフ: DOD.md は物理的な records path を固定せず、link 可能な議論 record だけを要求するようにした。DODKit template は、適用対象を所有する決定 scope と同じ階層の `.dodkit/records/` を新規 record の既定とし、既存・代替 path への明示 link を維持する。任意の `.dodkit/decisions/` は増えた shard の集約先として文書化し、少数なら所有 `DECISIONS.yml` の隣に置ける。agent、5 skills、README、decision templates を英日同期し、ディレクトリ scope を暗黙に有効化していない。
+- 現時点の結論: 実装は agent-012-8 と agent-012-9 に一致する。既存の明示 record path は有効で、DODKit の既定が必須の物理配置にはならない。2決定を実装承認する。
+- DECISIONS.yml への昇格: implementation approved -> agent-012-8-dodkit-record-location、agent-012-9-optional-dodkit-decision-store
+- 証拠 / 参照（任意）: `bash tests/install.test.sh`；Ruby YAML parsing；物理 path、明示 link、`.dodkit/records/`、`.dodkit/decisions/` の有無対象チェック；`git diff --check`。

@@ -87,7 +87,7 @@ When needed, include source-control requirements in the project's active decisio
 ### Core idea
 
 - `DECISIONS.yml` is the canonical entrypoint for active decisions and current implementation constraints.
-- `records/{discussion-id}.md` keeps immutable discussion history such as context, research, trade-offs, and alternatives.
+- `.dodkit/records/{discussion-id}.md` is the DODKit default for immutable discussion history such as context, research, trade-offs, and alternatives. Place it beside the applicable owning `DECISIONS.yml`; an explicit decision `link` may use another path.
 
 This separation helps teams make the next decision quickly without rereading broad history, while still preserving full discussion context when needed.
 
@@ -98,13 +98,13 @@ A small project may keep every active decision in `DECISIONS.yml`. As categories
 ```yaml
 version: "1.0"
 decision_files:
-  - DECISIONS.feature.yml
-  - DECISIONS.infrastructure.yml
+  - .dodkit/decisions/DECISIONS.feature.yml
+  - .dodkit/decisions/DECISIONS.infrastructure.yml
 decisions:
   # Cross-cutting project decisions remain here.
 ```
 
-Names may become more specific, such as `DECISIONS.feature.profile.yml`, when one shard becomes difficult to scan. DODKit reads only paths explicitly listed in `DECISIONS.yml`; it does not glob or infer decision files from filenames or directory layout. Listed files form one project-wide decision set, so they must exist and decision IDs must remain unique across all files. Cross-cutting decisions stay in the root file, while category-specific decisions go into the shard that owns that concern. Additional directory-scoped decision behavior remains separate and requires an explicit project decision.
+Names may become more specific, such as `DECISIONS.feature.profile.yml`, when one shard becomes difficult to scan. A few shards may stay beside the owning `DECISIONS.yml`; `.dodkit/decisions/` is an optional consolidation location as the file set grows. DODKit reads only paths explicitly listed in `DECISIONS.yml`; it does not glob or infer decision files from filenames or directory layout. Listed files form one project-wide decision set, so they must exist and decision IDs must remain unique across all files. Cross-cutting decisions stay in the root file, while category-specific decisions go into the shard that owns that concern. Additional directory-scoped decision behavior remains separate and requires an explicit project decision.
 
 ### Strengths, limits, and suitable uses
 

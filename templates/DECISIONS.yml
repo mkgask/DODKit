@@ -2,8 +2,9 @@
 # Current active decision list (mutable) for DOD (Decision Oriented Development)
 # Use this file as the canonical list of active project decisions and implementation constraints.
 # Keep the default decision shape lightweight so humans can scan the list quickly.
-# Put background, trade-offs, rejected options, and research notes in records/{discussion-id}.md.
-# records/{discussion-id}.md is discussion history only: do not put mutable tracking fields there
+# By default, put background, trade-offs, rejected options, and research notes in
+# .dodkit/records/{discussion-id}.md; an explicit link may use another path.
+# Discussion record files are history only: do not put mutable tracking fields there
 # (status, remaining work, or open action items that require later updates).
 # Keep decision contracts explicit here only when they actively constrain implementation.
 # Contract completeness applies to the relevant decision set. Keep each node to one rule and
@@ -12,10 +13,10 @@
 
 version: "1.0"
 # Optional. List same-project decision shards explicitly; no automatic filename discovery occurs.
-# Use DECISIONS.<area>.yml and, when needed, DECISIONS.<area>.<topic>.yml.
+# A few shards may stay beside this file, or consolidate under .dodkit/decisions/ as they grow.
 # decision_files:
-#   - DECISIONS.feature.yml
-#   - DECISIONS.infrastructure.yml
+#   - .dodkit/decisions/DECISIONS.feature.yml
+#   - .dodkit/decisions/DECISIONS.infrastructure.yml
 decisions:
 
   # Replace this category name with a concern area or domain that groups related decisions.
@@ -38,7 +39,7 @@ decisions:
       # Use exceptional states such as ⛔️On Hold or ⛔️Cancelled only when needed.
       status: "⚠️Discussion In Progress"
       # Optional. Point to the related discussion record when this decision family comes from one discussion.
-      link: "records/category-001-discussion-topic.md"
+      link: ".dodkit/records/category-001-discussion-topic.md"
       # Optional. Add a child for each independently binding rule or contract detail.
       # Invariants, non-goals, acceptance conditions, and failure conditions are examples,
       # not a required set for every parent. Keep the parent to overall intent.
@@ -55,7 +56,7 @@ decisions:
   #   - id: feature-001-profile-editing
   #     decision: Users can edit their profile
   #     status: "⚠️Implementing"
-  #     link: "records/feature-001-profile-editing.md"
+  #     link: ".dodkit/records/feature-001-profile-editing.md"
   #     sub_decisions:
   #       - id: feature-001-1-editable-fields
   #         decision: The API and form may edit the same defined field set

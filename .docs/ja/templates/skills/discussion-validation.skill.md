@@ -12,7 +12,7 @@ user-invocable: false
 
 ## 必須入力
 - 議論 ID
-- `records/{discussion-id}.md` の最新エントリ
+- link された議論 record の最新エントリ。DODKit の既定: `.dodkit/records/{discussion-id}.md`
 - root `DECISIONS.yml` と明示された `decision_files` リストから解決した現在の対象決定と契約
 - 当初の目的と要求スコープ
 

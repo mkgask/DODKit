@@ -12,7 +12,7 @@ Its job is to convert a validated discussion result into explicit active decisio
 
 ## Required Inputs
 - Discussion ID
-- The latest validated conclusion in `records/{discussion-id}.md`
+- The latest validated conclusion in the linked discussion record; DODKit default: `.dodkit/records/{discussion-id}.md`
 - Current target decisions and statuses in the resolved decision set
 - The validated shard manifest and the file that owns each concern
 - The promotion targets named by discussion-validation
@@ -23,11 +23,11 @@ Its job is to convert a validated discussion result into explicit active decisio
 2. Choose the correct decision shape.
    Decompose every approved constraint into the smallest independently binding decision nodes. Keep each node concise and limited to one independently binding rule; do not combine separate constraints to reduce node count. Add any number of sub-decisions and nesting levels as needed, with no fixed count or depth limit, but do not split a constraint below its independently binding meaning. Keep descriptive content in the single `decision` field.
 3. Promote every newly binding rule.
-   Move all implementation-critical constraints from the validated result into the owning file of the resolved decision set. Keep cross-cutting rules in root `DECISIONS.yml` and category-specific rules in an explicitly listed shard. Do not leave active rules only in `records/{discussion-id}.md`.
+   Move all implementation-critical constraints from the validated result into the owning file of the resolved decision set. Keep cross-cutting rules in root `DECISIONS.yml` and category-specific rules in an explicitly listed shard. Do not leave active rules only in the linked discussion record.
 4. Complete the decision contract at the set level.
    Ensure the relevant decision set covers every independently binding contract rule needed for the next implementation decision. Check invariants, non-goals, acceptance criteria, and failure criteria as examples, not as a four-part schema, and promote any independently binding rule as its own concise node rather than combining it into a parent.
 5. Update status and linkage.
-   Move affected decision statuses to the right discussion or implementation state and ensure the correct `link` points back to `records/{discussion-id}.md`.
+   Move affected decision statuses to the right discussion or implementation state and ensure the correct `link` points to the actual discussion record. Preserve explicit links; DODKit default: `.dodkit/records/{discussion-id}.md`.
 6. Check promotion coverage.
    Verify that the promoted set is sufficient for another implementer to make the next change correctly without rereading broad history.
 7. Report the promotion result.

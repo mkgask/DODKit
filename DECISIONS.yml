@@ -314,6 +314,14 @@ decisions:
           decision: Resolve explicitly listed shards as one project-wide decision set unless another active decision gives them scoped meaning. Validate that every listed file exists, every decision ID is unique across the set, and same-scope conflicts fail; keep this optional shard convention separate from deferred directory-scoped hierarchy runtime.
           status: "✅️Implementation Approved"
           link: "records/agent-012-decision-file-scope-and-hierarchy.md"
+        - id: agent-012-8-dodkit-record-location
+          decision: Keep DOD itself layout-neutral for discussion records. DODKit defaults new records to `.dodkit/records/{discussion-id}.md` at the applicable decision-owning scope; explicit links may use another path, and existing explicit links are not migrated implicitly.
+          status: "✅️Implementation Approved"
+          link: "records/agent-012-decision-file-scope-and-hierarchy.md"
+        - id: agent-012-9-optional-dodkit-decision-store
+          decision: Allow explicitly listed decision shards to use `.dodkit/decisions/` as an optional consolidation directory. A few shards may remain adjacent to the owning DECISIONS.yml; root or app-level DECISIONS.yml remains the baseline, and filenames never imply scope.
+          status: "✅️Implementation Approved"
+          link: "records/agent-012-decision-file-scope-and-hierarchy.md"
 
     - id: agent-014-decision-document-ownership
       decision: Keep each project-specific DOD binding constraint canonical in the applicable DECISIONS.yml and prevent its decision text from being duplicated across operational or explanatory documents. Use records for rationale and let other documents change only for independently required content.
