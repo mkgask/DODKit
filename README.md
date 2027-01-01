@@ -76,6 +76,14 @@ Decision Oriented Development (DOD) is a lightweight development method centered
 
 For the full specification, see [DOD.md](DOD.md).
 
+### DODKit responsibility boundary
+
+DODKit manages the DOD decision, discussion, implementation, and validation workflow. It does not define a repository's source-control lifecycle or choose how changes are isolated and propagated.
+
+Branching, commits, publishing, merging, rebasing, and review policy belong to project-specific development instructions, such as a development setup or `AGENTS.md`. The DOD agent preserves the current repository state and does not perform these operations unless the user explicitly requests them or project-specific instructions authorize them. If it does perform a source-control operation, it reports that operation and the resulting repository identifiers or state.
+
+When needed, include source-control requirements in the project's active decisions. DODKit can then follow them along with any applicable project instructions.
+
 ### Core idea
 
 - `DECISIONS.yml` is the canonical list of active decisions and current implementation constraints.

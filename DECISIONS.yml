@@ -220,6 +220,24 @@ decisions:
           decision: Make evidence and detailed promotion metadata optional in discussion records. Optional detail keeps the template usable for small discussions while preserving room for deeper records when needed.
           status: "✅️Implementation Approved"
 
+    - id: agent-017-dodkit-vcs-boundary
+      decision: Keep DODKit's shipped guidance within DOD's tool-neutral decision, discussion, implementation, and validation responsibilities. Source-control lifecycle policy belongs to project-specific development instructions rather than DODKit.
+      status: "✅️Implementation Approved"
+      link: "records/agent-017-dodkit-vcs-boundary.md"
+      sub_decisions:
+        - id: agent-017-1-external-vcs-policy
+          decision: Delegate branch selection, commit, publish, merge, rebase, review, and other source-control lifecycle policy to explicit project-specific instructions or user requests.
+          status: "✅️Implementation Approved"
+        - id: agent-017-2-authorized-vcs-actions-only
+          decision: Preserve the current repository state and do not initiate source-control operations without explicit user authorization or project-specific instructions that authorize them.
+          status: "✅️Implementation Approved"
+        - id: agent-017-3-report-vcs-actions
+          decision: If the DOD agent performs a source-control operation, report every such operation, including the resulting repository state or identifiers needed to understand the action. This is a reporting requirement only after an authorized operation, not an instruction to perform one.
+          status: "✅️Implementation Approved"
+        - id: agent-017-4-tool-neutral-template-language
+          decision: Keep shipped DODKit templates tool-neutral and avoid Git-specific operations or terminology when a general artifact, change inspection, or validation concept can express the same requirement.
+          status: "✅️Implementation Approved"
+
     - id: agent-010-decision-single-field
       decision: Replace split descriptive fields in DECISIONS.yml with one decision field. A single field reduces AI-authored drift between labels and constraints and keeps active constraints semantically linked.
       status: "✅️Implementation Approved"

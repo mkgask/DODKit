@@ -220,6 +220,24 @@ decisions:
           decision: discussion-record の根拠と詳細な昇格メタデータは任意にする. 補助情報を任意にすることで、小さな議論でも使いやすさを保ちつつ、必要時の深い記録余地も確保できるため。
           status: "✅️Implementation Approved"
 
+    - id: agent-017-dodkit-vcs-boundary
+      decision: DODKit が配布するガイダンスを、DOD のツール中立な決定、議論、実装、検証の責務範囲内に保つ。ソース管理のライフサイクル方針は DODKit ではなく、プロジェクト固有の開発指示に属する。
+      status: "✅️Implementation Approved"
+      link: "records/agent-017-dodkit-vcs-boundary.md"
+      sub_decisions:
+        - id: agent-017-1-external-vcs-policy
+          decision: ブランチ選択、commit、publish、merge、rebase、review、その他のソース管理ライフサイクル方針は、明示されたプロジェクト固有の指示またはユーザー依頼へ委譲する。
+          status: "✅️Implementation Approved"
+        - id: agent-017-2-authorized-vcs-actions-only
+          decision: 現在のリポジトリ状態を維持し、明示的なユーザー許可またはそれを許可するプロジェクト固有の指示がない限り、ソース管理操作を開始しない。
+          status: "✅️Implementation Approved"
+        - id: agent-017-3-report-vcs-actions
+          decision: DOD エージェントがソース管理操作を実行した場合は、その操作をすべて報告し、結果としてのリポジトリ状態または操作を理解するために必要な識別情報を含める。これは許可済みの操作を実行した後だけに適用する報告要件であり、操作を実行するよう求める指示ではない。
+          status: "✅️Implementation Approved"
+        - id: agent-017-4-tool-neutral-template-language
+          decision: DODKit 配布テンプレートはツール中立を維持し、一般的な成果物、変更内容確認、検証という概念で同じ要件を表現できる場合は、Git 固有の操作や用語を避ける。
+          status: "✅️Implementation Approved"
+
     - id: agent-010-decision-single-field
       decision: DECISIONS.yml の説明フィールド分割を廃止し、decision 単一フィールドへ統一する. 単一フィールドにすることで、AI 更新時のラベルと拘束内容の乖離を減らし、現在有効な拘束内容を一体で保持できるため。
       status: "✅️Implementation Approved"

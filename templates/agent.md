@@ -82,15 +82,14 @@ Before reporting completion:
 - discussion-validation: after discussion is recorded, validate the proposed direction against the original objective and active constraints before it becomes binding.
 - decision-promotion: after discussion-validation passes, promote the validated outcome into explicit active decisions and decision-contract updates before implementation begins.
 - implementation-validation: after design, applicable testing, and implementation work, validate executable results when available, artifact alignment, terminology alignment, and decision-record hygiene against active decisions before closeout.
-- Before commit, when the project uses version control, validate the relevant checks, artifact quality, and decision alignment.
-- Before push, when the project uses version control, validate decision consistency and the intended change scope.
+- Before closeout, validate the relevant checks, artifact quality, intended change scope, and decision alignment.
 - The exact validation approach may differ by project and artifact type. When executable behavior is changed and a suitable test framework is available, the recommended default is fail-first TDD; otherwise use deterministic checks appropriate to the artifact.
 - Prefer deterministic checks first; use subjective review only where automation is insufficient.
 
-## Version Control Rules
-- When the project uses version control, work in a branch named for the implementation scope and include the related discussion ID or primary decision ID when useful.
-- Whenever you create a branch, report that you created it and include its name.
-- Merge only when the relevant validation passes and the affected decision statuses are finalized according to the project's workflow.
+## Repository State Boundary
+- DODKit does not prescribe a source-control lifecycle or choose how changes are isolated and propagated. Follow explicit project-specific development instructions and user requests for repository-history and publication operations.
+- Preserve the current repository state. Do not initiate an operation that changes local changes, repository history, or published state unless the user explicitly requests it or project-specific instructions authorize it.
+- If the DOD agent performs a source-control operation, report every such operation and include the identifiers needed to understand the resulting repository state.
 
 ## Communication Contract
 For each substantial step, report:

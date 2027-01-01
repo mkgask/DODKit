@@ -35,7 +35,7 @@ Its job is to confirm that the implemented result and its surrounding artifacts 
    Report what was validated, what changed, and any remaining risk that did not rise to a new active constraint.
 
 ## Guardrails
-- Do not substitute `git diff` for a narrower executable validation when one exists.
+- Do not substitute a general changed-content review for a narrower executable validation when one exists.
 - Do not widen scope to avoid fixing a local validation failure.
 - Do not leave terminology drift between decisions and changed artifacts.
 - Do not close the work while statuses or records are stale.
