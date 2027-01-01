@@ -28,9 +28,10 @@ It can guide software, scripts, configuration, schemas, infrastructure, document
 DOD can be used for a small project with one implementation artifact or for a larger project with multiple components and languages.
 The active decision set should describe constraints at the scope needed for the next implementation decision without requiring a single language or toolchain to be shared by every component.
 
-The project-level `DECISIONS.yml` is the baseline decision list.
-A project may use additional scoped decision files only when its active decisions explicitly define file discovery, decision identity, inheritance, and conflict behavior.
-Scoped files are additive constraints for their subtrees, not replacements for the project-level baseline; directory layout alone must never be treated as an implicit decision hierarchy.
+The project-level `DECISIONS.yml` is the baseline decision list and the entrypoint for resolving the active project decision set.
+A project may keep that set in one file or split it into explicitly listed shards. A shard convention such as `DECISIONS.<area>.yml` and `DECISIONS.<area>.<topic>.yml` must be declared from the root `DECISIONS.yml`; filenames and directory layout must not activate files automatically.
+Shard files are parts of the same active decision set unless another active decision explicitly gives them scoped meaning. After loading, the set must remain complete and unambiguous, with unique decision identities and no unresolved same-scope conflicts.
+A project may also use additional scoped decision files only when its active decisions explicitly define file discovery, decision identity, inheritance, and conflict behavior. Scoped files are additive constraints for their subtrees, not replacements for the project-level baseline; directory layout alone must never be treated as an implicit decision hierarchy.
 
 ## Core Principle
 
@@ -86,13 +87,11 @@ Discussion record files exist to preserve history and supporting context. They a
 
 If contract details need their own active rule, split them into multiple decision objects or sub-decisions rather than leaving the contract only in `records/{discussion-id}.md`.
 
-At minimum, the relevant decision set in `DECISIONS.yml` must make the following kinds of constraints explicit when they materially constrain implementation:
-- Invariants
-- Non-goals
-- Acceptance criteria
-- Failure criteria
+The relevant decision set must be complete enough to keep the next implementation decision correct. Completeness belongs to the set of decision objects and sub-decisions as a whole, not to every individual node.
 
-These constraints do not need to appear as four dedicated fields on every decision object. Express them in the smallest set of decision objects or sub-decisions needed to keep the next implementation decision correct.
+Contract concerns can include invariants, non-goals, acceptance criteria, failure criteria, and other independently binding conditions. These are examples of concerns to check, not a mandatory checklist or four fields for every decision.
+
+Keep each node lightweight and limited to one independently binding rule. When a contract concern materially constrains implementation, promote it as its own concise decision or sub-decision. A parent decision can state the overall intent without repeating every child rule, and the resulting hierarchy may use any number of nodes or nesting levels needed for a complete but lightweight contract.
 
 ## Document Structure
 
@@ -116,8 +115,10 @@ Operational rule:
 
 If the answer suggests that implementation could drift, the safe default is to store or promote the information in `DECISIONS.yml`.
 
-**Decision List File (`DECISIONS.yml`)**: mutable, project decision register
-- The project-level file is the canonical baseline of active decision objects and binding constraints.
+**Decision List Files**: mutable, project decision register
+- The project-level `DECISIONS.yml` is the canonical entrypoint and baseline for active decision objects and binding constraints.
+- Optional files may shard the same project-wide set when `DECISIONS.yml` explicitly lists them. Treat names such as `DECISIONS.<area>.yml` and deeper filename segments as organizational labels, not inferred scope or automatic discovery rules.
+- Validate the resolved set after loading: every listed file must exist, decision IDs must be unique across the set, and same-scope ambiguity must fail validation.
 - If scoped decision files are enabled by explicit project decisions, resolve the applicable set from the project baseline through the relevant ancestors. Scoped files add constraints and do not hide the baseline.
 - A new implementer should be able to start here without rereading broad history.
 - Keep entries concise, but do not omit any active rule that can change implementation.

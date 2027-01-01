@@ -1,6 +1,6 @@
 ---
 name: discussion-validation
-description: 'Validate the DOD discussion direction before promotion. Use for checking whether the broad scan covered the right landscape, whether the narrowed focus is justified, and whether candidate decisions fit the original objective, active constraints, invariants, non-goals, and likely drift before updating DECISIONS.yml.'
+description: 'Validate the DOD discussion direction before promotion. Use for checking landscape coverage, narrowed focus, fit with the objective and active contract, lightweight decision decomposition, and likely drift before updating the resolved decision set.'
 user-invocable: false
 ---
 
@@ -13,7 +13,7 @@ user-invocable: false
 ## 必須入力
 - 議論 ID
 - `records/{discussion-id}.md` の最新エントリ
-- `DECISIONS.yml` 上の現在の対象決定と契約
+- root `DECISIONS.yml` と明示された `decision_files` リストから解決した現在の対象決定と契約
 - 当初の目的と要求スコープ
 
 ## 手順
@@ -26,9 +26,9 @@ user-invocable: false
 4. 方向適合を確認する。
    候補方向が、当初の目的と要求スコープに引き続き合致しているかを確かめる。
 5. 契約適合を確認する。
-   候補方向を、有効な invariants、non-goals、acceptance criteria、failure criteria に照らして検証する。
+   候補方向を適用対象の決定集合に照らして検証する。invariants、non-goals、acceptance criteria、failure criteria は契約上の関心の例として扱い、独立して拘束力を持つ詳細を1つの決定へまとめず、軽量な別ノードにできるかを確認する。
 6. 隠れた拘束条件と文書所有権を確認する。
-   暗黙のままにせず、新規決定またはサブ決定として昇格すべき独立したルールがないかを確認する。各プロジェクト固有の実装拘束条件に、適用対象の `DECISIONS.yml` 上の正本が1つあることを確認し、`AGENTS.md`、`PRINCIPLES.md`、`DOD.md`、`README.md`、または skill files に同じプロジェクト固有の決定文が重複している場合は、相手の文書固有の運用上または説明上の役割に必要な別内容でない限り、検証失敗とする。
+   暗黙のままにせず、新規決定またはサブ決定として昇格すべき独立したルールがないかを確認する。各プロジェクト固有の実装拘束条件に、解決済み決定集合内の正本が1つあることを確認し、`AGENTS.md`、`PRINCIPLES.md`、`DOD.md`、`README.md`、または skill files に同じ決定文が重複する場合は固有の役割上必要な別内容でない限り検証失敗とする。列挙済み shard が存在し、集合全体で decision ID が一意であることも確認する。
 7. 既定の昇格前 audit をここで行う。
    audit は別 skill に切り出さず、この検証の一部として、方向ドリフト、拘束条件の欠落、決定の過積載、早すぎるスコープ拡大、絞り込みの早さによる考慮漏れリスクを点検する。
 8. 通過か差し戻しかを決める。

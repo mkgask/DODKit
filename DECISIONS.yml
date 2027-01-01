@@ -247,6 +247,10 @@ decisions:
           decision: Decompose each decision into the smallest independently binding constraints, keeping each node concise and limited to one rule. Add sub-decisions and nesting levels without a fixed count or depth limit; fail promotion if separate constraints are bundled or the hierarchy is artificially capped.
           status: "✅️Implementation Approved"
           link: "records/agent-016-decision-granularity.md"
+        - id: agent-010-2-lightweight-contract-decomposition
+          decision: Keep decision contracts complete at the relevant decision-set level, not by forcing every detail into one node. Treat invariants, non-goals, acceptance conditions, and failure conditions as examples of possible contract concerns; when any rule is independently binding, promote it as a separate concise node or sub-decision. Parent nodes may carry only overall intent and must not repeat child rules.
+          status: "✅️Implementation Approved"
+          link: "records/agent-016-decision-granularity.md"
 
     - id: agent-013-discussion-record-boundaries
       decision: Keep each DOD discussion record focused on one cohesive decision theme and add explicit split guidance to the record template and discussion skill. Start a new discussion ID at an independent decision boundary or when the record reaches the practical size signal, while preserving append-only history and prior-record references.
@@ -283,7 +287,7 @@ decisions:
           status: "✅️Implementation Approved"
 
     - id: agent-012-decision-file-scope-and-hierarchy
-      decision: Keep root DECISIONS.yml as the project-wide baseline and allow future nested DECISIONS.yml files only as additive constraints for their directory subtrees. Applicable decisions resolve from root through the nearest ancestor; cross-component constraints stay at root. Report parent-child conflicts explicitly: interactive runs ask the user, while non-interactive runs warn and prefer the child only when the scope relation is unambiguous; unresolved ambiguity fails validation.
+      decision: Keep root DECISIONS.yml as the project-wide entrypoint and baseline. It may explicitly list same-project DECISIONS.*.yml category shards, while future nested DECISIONS.yml files remain additive subtree constraints. Directory layout never activates files implicitly. The resolved set must stay complete and unambiguous, with explicit conflict handling.
       status: "✅️Implementation Approved"
       link: "records/agent-012-decision-file-scope-and-hierarchy.md"
       sub_decisions:
@@ -302,6 +306,14 @@ decisions:
         - id: agent-012-5-actionable-conflict-resolution
           decision: Report the applicable file paths, decision IDs, conflicting constraints, and selected fallback. In interactive mode, ask the user to resolve an unambiguous parent-child conflict; in non-interactive mode, warn and continue with the narrower child decision. Do not auto-resolve same-scope or otherwise ambiguous conflicts.
           status: "✅️Implementation Approved"
+        - id: agent-012-6-explicit-category-shards
+          decision: Allow a root DECISIONS.yml to explicitly list same-project category shard files named DECISIONS.<area>.yml, with deeper names such as DECISIONS.<area>.<topic>.yml when needed. Keep root DECISIONS.yml as the entrypoint; do not infer or auto-discover shards from filenames or directory layout.
+          status: "✅️Implementation Approved"
+          link: "records/agent-012-decision-file-scope-and-hierarchy.md"
+        - id: agent-012-7-shard-validation
+          decision: Resolve explicitly listed shards as one project-wide decision set unless another active decision gives them scoped meaning. Validate that every listed file exists, every decision ID is unique across the set, and same-scope conflicts fail; keep this optional shard convention separate from deferred directory-scoped hierarchy runtime.
+          status: "✅️Implementation Approved"
+          link: "records/agent-012-decision-file-scope-and-hierarchy.md"
 
     - id: agent-014-decision-document-ownership
       decision: Keep each project-specific DOD binding constraint canonical in the applicable DECISIONS.yml and prevent its decision text from being duplicated across operational or explanatory documents. Use records for rationale and let other documents change only for independently required content.

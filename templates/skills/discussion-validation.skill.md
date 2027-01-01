@@ -1,6 +1,6 @@
 ---
 name: discussion-validation
-description: 'Validate the DOD discussion direction before promotion. Use for checking whether the broad scan covered the right landscape, whether the narrowed focus is justified, and whether candidate decisions fit the original objective, active constraints, invariants, non-goals, and likely drift before updating DECISIONS.yml.'
+description: 'Validate the DOD discussion direction before promotion. Use for checking landscape coverage, narrowed focus, fit with the objective and active contract, lightweight decision decomposition, and likely drift before updating the resolved decision set.'
 user-invocable: false
 ---
 
@@ -13,7 +13,7 @@ Its job is to perform the pre-promotion audit that confirms the proposed directi
 ## Required Inputs
 - Discussion ID
 - The latest entry in `records/{discussion-id}.md`
-- Current target decisions and contracts in `DECISIONS.yml`
+- Current target decisions and contracts in the set resolved from root `DECISIONS.yml` and its explicit `decision_files` list
 - Original objective and requested scope
 
 ## Procedure
@@ -26,9 +26,9 @@ Its job is to perform the pre-promotion audit that confirms the proposed directi
 4. Check directional fit.
    Confirm that the candidate direction still serves the original objective and requested scope.
 5. Check contract fit.
-   Test the candidate direction against active invariants, non-goals, acceptance criteria, and failure criteria.
+   Test the candidate direction against the applicable decision set. Treat invariants, non-goals, acceptance criteria, and failure criteria as examples of contract concerns, and verify that independently binding details can become separate lightweight nodes rather than being bundled into one decision.
 6. Check for hidden bindings and document ownership.
-   Identify any new independently active rule that would need to be promoted as a new decision or sub-decision instead of staying implicit. Confirm that each project-specific binding constraint has one canonical owner in the applicable `DECISIONS.yml`, and treat duplicated project-specific decision text in `AGENTS.md`, `PRINCIPLES.md`, `DOD.md`, `README.md`, or skill files as a validation failure unless the other document contains distinct operational or explanatory content required by its own role.
+   Identify any new independently active rule that would need to be promoted as a new decision or sub-decision instead of staying implicit. Confirm that each project-specific binding constraint has one canonical owner in the resolved decision set, and treat duplicated project-specific decision text in `AGENTS.md`, `PRINCIPLES.md`, `DOD.md`, `README.md`, or skill files as a validation failure unless the other document contains distinct operational or explanatory content required by its own role. Verify listed shard files exist and decision IDs are unique across the set.
 7. Run the default pre-promotion audit.
    Treat audit work here as part of validation: inspect likely drift, missing constraints, overloaded decisions, premature scope growth, and omission risk caused by narrowing too soon.
 8. Decide pass or return.

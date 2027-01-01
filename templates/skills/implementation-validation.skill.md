@@ -12,7 +12,7 @@ Its job is to confirm that the implemented result and its surrounding artifacts 
 
 ## Required Inputs
 - Discussion ID
-- Active decisions and statuses in `DECISIONS.yml`
+- Active decisions and statuses in the set resolved from root `DECISIONS.yml` and its explicit `decision_files` list
 - The changed code, tests, docs, templates, and related artifacts
 - Results from the narrow validation checks run during implementation
 
@@ -26,7 +26,7 @@ Its job is to confirm that the implemented result and its surrounding artifacts 
 4. Check terminology and user-facing alignment.
    Confirm that naming, user-facing wording, and related references do not drift from the active decision set where the changed scope affects them.
 5. Check decision and record hygiene.
-   Confirm that `DECISIONS.yml` status is current, links still point to the right record, and any materially new implementation fact has been appended to `records/{discussion-id}.md` and promoted when binding.
+   Confirm that statuses are current across the resolved decision set, links still point to the right record, the root manifest is current, and any materially new implementation fact has been appended to `records/{discussion-id}.md` and promoted when binding.
 6. Check the remaining blocker and risk state.
    Make explicit whether anything still blocks closeout, and whether any remaining risk stays non-binding and therefore belongs in the report rather than in a new decision.
 7. Repair locally when validation exposes a same-slice defect.

@@ -12,7 +12,7 @@ user-invocable: false
 
 ## 必須入力
 - 議論 ID
-- `DECISIONS.yml` 上の有効な決定と status
+- root `DECISIONS.yml` と明示された `decision_files` リストから解決した有効な決定と status
 - 変更された code、tests、docs、templates、関連成果物
 - 実装中に実行した狭い validation checks の結果
 
@@ -26,7 +26,7 @@ user-invocable: false
 4. 用語と利用者向け表現の整合を確認する。
    変更スコープが影響する範囲で、命名、利用者向け文言、関連参照が active decision set からドリフトしていないことを確認する。
 5. decision と record の衛生状態を確認する。
-   `DECISIONS.yml` の status が最新で、link が正しい record を指し、実装上重要な新事実は `records/{discussion-id}.md` に追記され、拘束条件なら昇格済みであることを確認する。
+   解決済み決定集合全体の status が最新で、link が正しい record を指し、root manifest が最新であり、実装上重要な新事実は `records/{discussion-id}.md` に追記され、拘束条件なら昇格済みであることを確認する。
 6. 残存 blocker と risk の状態を確認する。
    closeout を妨げるものが残っていないか、残る risk が新しい decision を要する binding constraint ではなく報告対象に留まるかを明示する。
 7. 同一スライス欠陥なら局所修正する。

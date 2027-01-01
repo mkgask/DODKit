@@ -11,19 +11,20 @@ Use this skill for Gate A step 1: discussion.
 Its job is to build an intentionally broad but bounded view of the current decision landscape, then narrow to the focus areas that matter most, and record that history in `records/{discussion-id}.md` before any decision promotion.
 
 ## Document Ownership
-Before writing a conclusion, classify its document role. Keep each project-specific binding constraint in the applicable `DECISIONS.yml` as the canonical source, keep rationale and history in `records/{discussion-id}.md`, and do not copy the same constraint into `AGENTS.md`, `PRINCIPLES.md`, `DOD.md`, `README.md`, or skill files; update those documents only when their own operational or explanatory roles require distinct content.
+Before writing a conclusion, classify its document role. Keep each project-specific binding constraint in the applicable decision file within the set resolved from root `DECISIONS.yml` and its explicit `decision_files` manifest, keep rationale and history in `records/{discussion-id}.md`, and do not copy the same constraint into `AGENTS.md`, `PRINCIPLES.md`, `DOD.md`, `README.md`, or skill files; update those documents only when their own operational or explanatory roles require distinct content.
 
 ## Required Inputs
 - Discussion ID
 - Target decision IDs or decision scope
 - Requested scope
 - Original objective or problem statement
-- Current target statuses in `DECISIONS.yml`
+- Current target statuses in the resolved decision set
+- The root `decision_files` manifest, when present, and validation of its explicitly listed files
 - Any nearby files, tests, commands, behaviors, or domain surfaces that anchor the problem
 
 ## Procedure
 1. Resolve the active decision baseline.
-   Read the current target decisions in `DECISIONS.yml`, the linked record if one exists, and the original objective that the discussion is meant to serve.
+   Start from root `DECISIONS.yml`, resolve applicable directory decision files and optional `decision_files` entries under the project-defined rule, then validate the set and read the current target decisions, linked record if one exists, and original objective.
 2. Run a bounded broad scan before narrowing.
    Survey the affected landscape widely enough to identify relevant domains, adjacent concerns, likely interfaces, existing constraints, and obvious omission risks. This scan should be broad enough to avoid premature tunnel vision, but bounded by the current objective and requested scope.
 3. Select the focus areas for deeper discussion.
@@ -40,7 +41,7 @@ Before writing a conclusion, classify its document role. Keep each project-speci
    Do not promote decisions in this skill. Hand off a candidate direction to discussion-validation.
 
 ## Guardrails
-- Do not edit `DECISIONS.yml` before the record is updated.
+- Do not edit the root file or any resolved decision shard before the record is updated.
 - Do not start implementation in this skill.
 - Keep the active decision set lightweight: record history here, promote only binding constraints later.
 - Start broad enough to surface affected domains and omission risks, then narrow deliberately instead of defaulting to implementation-style locality.

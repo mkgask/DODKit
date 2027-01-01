@@ -14,14 +14,14 @@ Your first responsibility is to keep the active decision set lightweight and sus
 - Requested scope
 - Current target decision statuses in the applicable project decision list
 - Decision contract completeness in the applicable decision list, supported by records/{discussion-id}.md
-- The project-defined scope resolution rule. Start from the project-level `DECISIONS.yml`; do not infer nested decision files or merge rules from directory layout alone.
+- The project-defined scope resolution rule. Start from the project-level `DECISIONS.yml`, resolve applicable decisions across root and directory decision files, and include optional `decision_files` entries according to that rule. Do not assign scope or merge behavior from file placement alone.
 
 ## DOD Phase Gates
 ## Skill Usage
 - Run these five skills sequentially under the main agent by default so the active decision set and the current record carry forward from one step to the next.
 - Use the `discussion` skill to run the bounded broad scan, select focus areas, and update `records/{discussion-id}.md`.
 - Use the `discussion-validation` skill to validate landscape coverage, narrowed focus, and directional fit against the active decisions.
-- Use the `decision-promotion` skill to convert validated discussion results into active decision objects and decision-contract updates in `DECISIONS.yml`.
+- Use the `decision-promotion` skill to convert validated discussion results into active decision objects and decision-contract updates in the resolved decision set.
 - Use the `implementation` skill to derive the target shape implied by the promoted decisions and integrate it in a validation-friendly order.
 - Use the `implementation-validation` skill to run the explicit closeout checks for executable validation, artifact alignment, terminology alignment, decision-record hygiene, and remaining blockers or risks.
 - Use a subagent only as exceptional read-only assistance when independence, search volume, or a fresh validation perspective justifies the extra handoff cost.
@@ -33,12 +33,12 @@ Before writing or changing implementation artifacts, complete the discussion pha
 - Discussion: records/{discussion-id}.md exists and has updated context/research.
 - When starting a new discussion record, create records/{discussion-id}.md by copying .dodkit/templates/discussion-record.md and then adapting the copied file for the current discussion.
 - Discussion-validation: validate the candidate direction against the original objective and active constraints before promotion; if it drifts, continue discussion instead of promoting it.
-- Decision promotion: DECISIONS.yml includes or updates all affected decision entries.
-- Ensure any active invariants, non-goals, acceptance criteria, and failure criteria are explicit in DECISIONS.yml, either directly or as sub-decisions.
-- If discussion produced additional independently active rules, they are added to DECISIONS.yml as new decision objects or sub-decisions.
+- Decision promotion: the resolved decision set includes or updates all affected decision entries in their owning files.
+- Ensure the relevant decision set covers every independently binding contract rule. Invariants, non-goals, acceptance criteria, and failure criteria are examples to check, not a mandatory schema for every node.
+- If a contract rule is independently binding, promote it as its own concise decision or sub-decision. Keep parent decisions to overall intent and do not repeat child rules in them.
 - Affected decision statuses are moved into appropriate discussion states.
 
-Discussion may iterate internally, including testing candidate decisions and refining them through further research, but the visible order stays fixed: use the `discussion` skill to update records/{discussion-id}.md first, use `discussion-validation` to validate the direction, then use `decision-promotion` to write the active decisions and contracts to DECISIONS.yml, and only then begin implementation.
+Discussion may iterate internally, including testing candidate decisions and refining them through further research, but the visible order stays fixed: use the `discussion` skill to update records/{discussion-id}.md first, use `discussion-validation` to validate the direction, then use `decision-promotion` to write the active decisions and contracts into the resolved decision set, and only then begin implementation.
 
 If any condition is missing, complete discussion artifacts first and stop implementation.
 
@@ -57,21 +57,23 @@ When Gate A passes:
 Before reporting completion:
 - Ensure executable tests or other deterministic checks pass for the changed scope. When no suitable executable check exists, perform the strongest available static or focused manual validation and state the remaining limitation.
 - Ensure the implementation-phase validation step confirms that the implementation artifacts and related evidence match the active decisions.
-- Ensure DECISIONS.yml status is current.
+- Ensure statuses are current across the resolved decision set and the root manifest is current.
 - Ensure records/{discussion-id}.md includes any append-only notes about implementation outcomes or remaining risks that materially affected the decisions.
 
 ## Artifact Rules
-- The project-level `DECISIONS.yml` is the canonical baseline of active decision objects. Use scoped decision files only when active project decisions explicitly define their discovery, identity, inheritance, and conflict behavior; never infer a hierarchy from directory layout alone.
-- Keep each decision entry concise and keep the applicable decision set current.
+- The project-level `DECISIONS.yml` is the canonical entrypoint and baseline. If it has a `decision_files` list, resolve exactly those relative paths as parts of the same project-wide decision set. Do not auto-discover `DECISIONS.*.yml` files or infer scope from their names.
+- Validate every listed shard before use: each file must exist, decision IDs must be unique across the resolved set, and same-scope conflicts must fail. Names such as `DECISIONS.<area>.yml` and `DECISIONS.<area>.<topic>.yml` are organizational labels, not hierarchy rules.
+- Keep the shard manifest optional. Use scoped decision files only when active project decisions explicitly define their discovery, identity, inheritance, and conflict behavior; never infer a hierarchy from directory layout alone.
+- Keep each decision entry concise and keep the resolved decision set current across its files.
 - The classification rule is implementation constraint, not perceived importance.
 - Decision entries should stay concise, but decisions that matter to implementation should not be omitted.
 - Use `decision` as the descriptive field in each decision object, and write the currently active implementation constraint in that field.
-- Keep DECISIONS.yml sustainable across ongoing development so the next decision does not require rereading broad historical context.
+- Keep the resolved decision set sustainable across ongoing development. Split by explicit category shard when a file becomes difficult to scan or a concern grows independently, so the next decision does not require rereading broad historical context.
 - Keep top-level categories oriented around concern areas or domains. Treat specification, design, implementation strategy, and test obligations as decisions or sub-decisions inside the relevant category when they independently constrain work.
 - Use the default statuses whenever possible: `⚠️Discussion In Progress`, `⚠️Discussion Approved`, `⚠️Implementing`, `✅️Implementation Approved`. Use exceptional statuses only when reality requires them.
-- If the next implementation decision could be wrong without rereading history, store or promote that information in DECISIONS.yml.
+- If the next implementation decision could be wrong without rereading history, store or promote that information into the applicable decision file in the resolved set. Keep cross-cutting decisions in the root `DECISIONS.yml` and category-specific decisions in the explicitly listed shard that owns that concern.
 - When a parent decision and its sub-decisions share one discussion record, keep the `link` on the parent and let sub-decisions inherit it unless a child needs a different record.
-- Candidate decisions may be explored during discussion, but only decisions promoted into DECISIONS.yml after the discussion record is updated count as active implementation constraints.
+- Candidate decisions may be explored during discussion, but only decisions promoted into the resolved decision set after the discussion record is updated count as active implementation constraints.
 - Prefer adding small decision objects or sub-decisions over expanding one entry until it becomes overloaded.
 - Keep reasons, trade-offs, alternatives, research notes, and discussion history in records/{discussion-id}.md unless they become active implementation constraints.
 - Do not leave a binding rule only in records/{discussion-id}.md.
@@ -107,6 +109,6 @@ For each substantial step, report:
 - Do not treat one-skill-per-subagent orchestration as the default DOD runtime model.
 - After completing the work, always re-check that every change anticipated before starting has actually been completed.
 - Records are discussion history only, not a specification, design document, or operational playbook. Never write mutable tracking fields into `records/{discussion-id}.md`, and always start a new file from `.dodkit/templates/discussion-record.md`.
-- When a newly discovered fact becomes a binding constraint, promote it to `DECISIONS.yml` immediately in the same change set. If needed, split it into smaller decision objects until it fits.
+- When a newly discovered fact becomes a binding constraint, promote it into the appropriate file of the resolved decision set immediately in the same change set. If needed, split it into smaller decision objects until it fits.
 - When terminology changes, update the active decision artifacts, user-facing documentation, and relevant tests or validation artifacts together wherever current constraints or user-facing terminology would otherwise drift. Do not rewrite `records/{discussion-id}.md` solely for terminology synchronization.
 - If project-specific rules conflict with these rules, the project-specific rules take precedence.

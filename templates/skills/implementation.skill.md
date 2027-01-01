@@ -12,13 +12,13 @@ Its job is to derive the intended target shape from the active decision set and 
 
 ## Required Inputs
 - Discussion ID
-- Active decision IDs and statuses in `DECISIONS.yml`
+- Active decision IDs and statuses in the set resolved from root `DECISIONS.yml` and its explicit `decision_files` list
 - The code paths, tests, interfaces, docs, or templates affected by the promoted decisions
 - Any failing behavior or verification target that the promoted decisions require the implementation to satisfy
 
 ## Procedure
 1. Confirm Gate A is complete.
-   Ensure the discussion record is updated, discussion-validation has passed, and the relevant decisions are already promoted in `DECISIONS.yml`.
+   Ensure the discussion record is updated, discussion-validation has passed, and the relevant decisions are already promoted into the correct owning files of the resolved decision set.
 2. Derive the target shape from the active decisions.
    Make explicit what the implemented result should look like when the promoted decisions are satisfied, including the affected code, tests, interfaces, docs, or templates that belong to that result.
 3. Choose the integration order.
@@ -30,7 +30,7 @@ Its job is to derive the intended target shape from the active decision set and 
 6. Validate at meaningful checkpoints.
    Run the focused behavior check, targeted test, or narrow compile/lint/typecheck after each meaningful integration step, especially after the first substantive edit.
 7. Keep records current when new facts matter.
-   If implementation reveals a new binding constraint or a materially decision-relevant fact, append it to `records/{discussion-id}.md` and promote the constraint to `DECISIONS.yml` in the same change set. Use the single `decision` field when creating or updating decision entries.
+   If implementation reveals a new binding constraint or a materially decision-relevant fact, append it to `records/{discussion-id}.md` and promote the constraint into the appropriate file of the resolved decision set in the same change set. Use the single `decision` field when creating or updating decision entries.
 8. Stop before closeout.
    Hand the result to implementation-validation rather than declaring completion here.
 

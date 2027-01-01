@@ -57,3 +57,24 @@
 - 現時点の結論: 文書実装は、承認済みのルート基準、追加的なスコープ制約、階層ランタイムの延期、明示的な衝突方針を維持しています。成果物汎用化は既存の DOD フェーズと検証契約の明確化であり、新しい実行時挙動を追加しないため、新しい有効決定は不要です。
 - DECISIONS.yml への昇格: 新規決定なし。実装検証後、agent-012 の決定ファミリーを実装承認へ進めます。
 - 証拠 / 参照（任意）: `DOD.md`; `templates/agent.md`; `.docs/ja/DOD.md`; `.docs/ja/templates/agent.md`; `install.sh`; `tests/install.test.sh`
+
+### エントリ 0005（2027-01-01）
+- 議論の契機: アプリケーションの決定一覧は、各決定ノードが軽量でも、増え続けると走査しにくくなるため。ディレクトリスコープの `DECISIONS.yml` はコンポーネントへの適用範囲には対応できるが、1つのプロジェクト全体に属する決定集合のカテゴリ別肥大化は解決しない。
+- 発見事項 / トレードオフ: 候補となるファイル規約は `DECISIONS.<area>.yml` で、必要なら `DECISIONS.<area>.<topic>.yml` のようにさらに分割する。これらは暗黙のディレクトリスコープではなく、同じプロジェクト全体の決定集合を分割したシャードとする。`DECISIONS.yml` は入口のまま残し、シャードを明示列挙する。glob による探索やファイル名・ディレクトリ位置だけで有効化しない。manifest により追加・削除がレビューしやすくなり、隠れたファイルを避けながら、DOD が特定カテゴリ分類を強制せず再帰的な細分化を可能にする。DOD は明示的かつ完全で曖昧さのない決定集合という不変条件を扱い、DODKit は任意の manifest 規約、解決手順、重複ID検証、分割ガイドを扱う。現在先送り中のディレクトリ階層実行は変更しない。
+- 現時点の結論: 候補方針は、明示参照された `DECISIONS.*.yml` カテゴリシャードを許可し、さらにファイル名セグメントを増やせるようにし、別の有効な決定でスコープ上の意味を与えない限り、列挙された全ファイルを同じプロジェクト決定集合とし、ルート `DECISIONS.yml` から宣言させる。ファイル名だけでシャードを自動探索しない。
+- DECISIONS.yml への昇格: discussion validation 待ち
+- 証拠 / 参照（任意）: `DECISIONS.yml` の agent-012 family、DOD.md の Applicability and Scope、templates/agent.md の scope-resolution inputs、カテゴリ肥大化前に分割したいというユーザー提案。
+
+### エントリ 0006（2027-01-01）
+- 議論の契機: 明示的カテゴリシャード方式を、既存の root baseline、scoped hierarchy、有効な軽量決定契約に照らして検証するため。
+- 発見事項 / トレードオフ: manifest 型シャードは root を正本入口として保ち、ディレクトリベースのスコープを有効化しないため、保留中の入れ子ファイル実行と競合しない。root がすべてのシャードを明示するため、ファイルサイズを減らしても開始地点としての `DECISIONS.yml` は弱まらない。重複ID、列挙されたファイルの欠落、同一スコープ競合は検証失敗とする。より深い `DECISIONS.<area>.<topic>.yml` は組織上のラベルにすぎず、意味は暗黙の深さではなくプロジェクト決定と内容から決まる。この方式は任意なので、小規模プロジェクトは単一ファイルのままでよい。
+- 現時点の結論: discussion validation は通過。明示的な同一プロジェクト決定シャード規約と検証契約を昇格し、DOD.md、README.md、agent、template と英日版を更新する。
+- DECISIONS.yml への昇格: promote -> agent-012-6-explicit-category-shards、agent-012-7-shard-validation
+- 証拠 / 参照（任意）: エントリ 0005；agent-012-1 から agent-012-5；DOD.md；現在の template package。
+
+### エントリ 0007（2027-01-01）
+- 議論の契機: 明示 manifest によるカテゴリ shard の実装と closeout validation を記録するため。
+- 発見事項 / トレードオフ: DOD.md は同一プロジェクトの shard とディレクトリスコープ決定を区別し、root DECISIONS.yml を entrypoint と定義した。任意の decision_files manifest、明示パスだけの読み込み、ファイル存在と一意ID検証を agent と5 skills へ実装した。DECISIONS.yml template と README は DECISIONS.<area>.yml とさらに深い名前の例を示す。英日成果物は同期済みで、入れ子ディレクトリスコープ実行は agent-012-4 のまま保留する。
+- 現時点の結論: 実装は agent-012-6 と agent-012-7 に一致する。小規模プロジェクトは単一ファイルを維持でき、成長したプロジェクトは自動探索や曖昧な階層なしに明示的なカテゴリ所有で早期分割できる。2決定を実装承認する。
+- DECISIONS.yml への昇格: implementation approved -> agent-012-6-explicit-category-shards、agent-012-7-shard-validation
+- 証拠 / 参照（任意）: `bash tests/install.test.sh`；英日 DECISIONS template の Ruby YAML parse；manifest と非自動探索の対象チェック；`git diff --check`。

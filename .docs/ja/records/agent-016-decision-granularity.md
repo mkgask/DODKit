@@ -43,6 +43,27 @@
 - Promotion to DECISIONS.yml: none
 - Evidence / references（optional）: `bash tests/install.test.sh`（[PASS] install.sh function-level tests passed）；`DECISIONS.yml`；`.docs/ja/DECISIONS.yml`；`templates/DECISIONS.yml`；`.docs/ja/templates/DECISIONS.yml`；英日 decision-promotion skill テンプレート
 
+### エントリ 0004（2027-01-01）
+- Why now: DOD.md の契約節と対応する agent/skill の文言が、不変条件、非目標、受け入れ基準、失敗条件を各決定ノードに必要な内容としてAIに解釈させうるため。
+- Findings / trade-offs: 既存の粒度決定は、すでに1ノード1つの独立拘束ルールと、個数・深さに上限のないサブ決定を要求している。契約は各ノード単位ではなく、関連する決定集合全体として完全であるべきだ。4つの名称は契約上の有用な例だが、必須の4部構成スキーマではない。親ノードは全体意図を示し、独立して拘束力を持つルールや、該当する不変条件、非目標、受け入れ条件、失敗条件は、必要に応じて小さな子決定にする。親要約へ子の全ルールを繰り返すことを要求すると、軽量なノードという目的を損なう。
+- Current conclusion: 候補方針は、契約の完全性を決定集合単位で定義し、4分類を各ノードのチェックリストではなく例として扱い、独立して拘束する契約詳細を別ノードに分解し、親要約は子ルールを重複させない簡潔なものにする。
+- Promotion to DECISIONS.yml: discussion validation 待ち
+- Evidence / references（optional）: DOD.md の Decision Contract、templates/agent.md の Gate A、templates/skills/decision-promotion.skill.md、templates/skills/discussion-validation.skill.md、有効な決定 agent-010-1-decision-single-field-length。
+
+### エントリ 0005（2027-01-01）
+- Why now: 昇格前に軽量な契約構造の候補を検証するため。
+- Findings / trade-offs: 実装を拘束するルールは適用対象の決定集合にすべて残るため完全性を保ちつつ、各ノードへ4分類の水増しを強制しない。既存の独立拘束最小単位ルールを拡張するだけで、単一 decision フィールド、成果物所有、ライフサイクルは変更しない。親ノードは全体意図だけを持ち、子ノードに独立して拘束力を持つ詳細を載せられる。4つの名称は漏れ確認のための例として残し、すべての決定が持つフィールドにはしない。
+- Current conclusion: discussion validation は通過。決定集合レベルの契約完全性と独立ノード分解を要求するサブ決定を昇格し、DOD.md と配布する agent、decision、skill テンプレートを英日で整合させる。
+- Promotion to DECISIONS.yml: promote -> agent-010-2-lightweight-contract-decomposition
+- Evidence / references（optional）: エントリ 0004；agent-010-1-decision-single-field-length；DOD.md の Decision Contract。
+
+### エントリ 0006（2027-01-01）
+- Why now: 軽量な決定契約に関する実装と closeout validation を記録するため。
+- Findings / trade-offs: DOD.md は契約の完全性を関連する決定集合全体の性質とし、4つの名称は必須スキーマではなく関心の例と定義し、独立して拘束力を持つ各ルールを簡潔なノードにする。配布する agent と validation/promotion skills もこの形を実施し、DECISIONS.yml の例は短い親と短い子ルールを示す。英日成果物は同期済みである。
+- Current conclusion: 実装は agent-010-2-lightweight-contract-decomposition に一致する。installer の関数テストと対象文言チェックが通過し、決定を実装承認可能とする。
+- Promotion to DECISIONS.yml: implementation approved -> agent-010-2-lightweight-contract-decomposition
+- Evidence / references（optional）: `bash tests/install.test.sh`；`git diff --check`；DOD.md と英日 templates に対する契約文言の対象チェック。
+
 ## 追記テンプレート（同一ファイル末尾にコピーして追記）
 
 ### エントリ {next-sequence}（{timestamp}）

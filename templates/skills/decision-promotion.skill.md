@@ -1,6 +1,6 @@
 ---
 name: decision-promotion
-description: 'Run the DOD decision-promotion step after discussion-validation passes. Use for converting approved discussion results into active decision objects by updating DECISIONS.yml, decision contracts, statuses, links, and any newly required decision or sub-decision structure.'
+description: 'Run the DOD decision-promotion step after discussion-validation passes. Use for converting approved discussion results into active decision objects across the manifest-resolved decision set, including contracts, statuses, links, and sub-decision structure.'
 user-invocable: false
 ---
 
@@ -8,12 +8,13 @@ user-invocable: false
 
 ## Purpose
 Use this skill for Gate A step 3: decision promotion.
-Its job is to convert a validated discussion result into explicit active decisions in `DECISIONS.yml` without leaving implementation-critical rules only in the record.
+Its job is to convert a validated discussion result into explicit active decisions in the decision set resolved from root `DECISIONS.yml` and its `decision_files` manifest without leaving implementation-critical rules only in the record.
 
 ## Required Inputs
 - Discussion ID
 - The latest validated conclusion in `records/{discussion-id}.md`
-- Current target decisions and statuses in `DECISIONS.yml`
+- Current target decisions and statuses in the resolved decision set
+- The validated shard manifest and the file that owns each concern
 - The promotion targets named by discussion-validation
 
 ## Procedure
@@ -22,9 +23,9 @@ Its job is to convert a validated discussion result into explicit active decisio
 2. Choose the correct decision shape.
    Decompose every approved constraint into the smallest independently binding decision nodes. Keep each node concise and limited to one independently binding rule; do not combine separate constraints to reduce node count. Add any number of sub-decisions and nesting levels as needed, with no fixed count or depth limit, but do not split a constraint below its independently binding meaning. Keep descriptive content in the single `decision` field.
 3. Promote every newly binding rule.
-   Move all implementation-critical constraints from the validated result into `DECISIONS.yml`. Do not leave active rules only in `records/{discussion-id}.md`.
-4. Complete the decision contract.
-   Ensure invariants, non-goals, acceptance criteria, and failure criteria are explicit to the degree needed to keep the next implementation decision correct.
+   Move all implementation-critical constraints from the validated result into the owning file of the resolved decision set. Keep cross-cutting rules in root `DECISIONS.yml` and category-specific rules in an explicitly listed shard. Do not leave active rules only in `records/{discussion-id}.md`.
+4. Complete the decision contract at the set level.
+   Ensure the relevant decision set covers every independently binding contract rule needed for the next implementation decision. Check invariants, non-goals, acceptance criteria, and failure criteria as examples, not as a four-part schema, and promote any independently binding rule as its own concise node rather than combining it into a parent.
 5. Update status and linkage.
    Move affected decision statuses to the right discussion or implementation state and ensure the correct `link` points back to `records/{discussion-id}.md`.
 6. Check promotion coverage.
@@ -39,10 +40,10 @@ Its job is to convert a validated discussion result into explicit active decisio
 - Allow any number of sub-decisions and nesting levels; do not impose fixed count or depth limits.
 - Do not combine independent constraints or split a constraint below its smallest independently binding meaning.
 - Do not reintroduce multi-field descriptive splits in promoted decision entries.
-- Keep `DECISIONS.yml` concise, but not at the cost of omitting rules that would let implementation drift.
+- Keep the root file and each shard concise, but not at the cost of omitting rules that would let implementation drift.
 
 ## Completion Criteria
-- `DECISIONS.yml` reflects every binding outcome of the validated discussion.
+- The resolved decision set reflects every binding outcome of the validated discussion in the correct owning file.
 - Decision contracts are explicit enough for the next implementation step.
 - Statuses and links are current.
 - No implementation-critical rule remains only in the record.

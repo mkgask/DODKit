@@ -6,10 +6,16 @@
 # records/{discussion-id}.md is discussion history only: do not put mutable tracking fields there
 # (status, remaining work, or open action items that require later updates).
 # Keep decision contracts explicit here only when they actively constrain implementation.
-# When contract details need their own active rule, add them as small sub-decisions instead of
-# forcing the same contract fields onto every decision node.
+# Contract completeness applies to the relevant decision set. Keep each node to one rule and
+# promote independently binding details as small sub-decisions instead of padding every node
+# with the same checklist of contract fields.
 
 version: "1.0"
+# Optional. List same-project decision shards explicitly; no automatic filename discovery occurs.
+# Use DECISIONS.<area>.yml and, when needed, DECISIONS.<area>.<topic>.yml.
+# decision_files:
+#   - DECISIONS.feature.yml
+#   - DECISIONS.infrastructure.yml
 decisions:
 
   # Replace this category name with a concern area or domain that groups related decisions.
@@ -33,13 +39,13 @@ decisions:
       status: "⚠️Discussion In Progress"
       # Optional. Point to the related discussion record when this decision family comes from one discussion.
       link: "records/category-001-discussion-topic.md"
-      # Optional. Add children only when a contract detail or rule becomes independently active.
-      # Use sub-decisions for invariants, non-goals, acceptance criteria, or failure conditions
-      # only when those details need to be referenced on their own.
+      # Optional. Add a child for each independently binding rule or contract detail.
+      # Invariants, non-goals, acceptance conditions, and failure conditions are examples,
+      # not a required set for every parent. Keep the parent to overall intent.
       # Example:
       # sub_decisions:
       #   - id: category-001-1-contract-detail
-      #     decision: Describe one independently active contract detail and why it currently constrains implementation
+      #     decision: State one independently binding rule concisely
       #     status: "⚠️Discussion Approved"
       #     sub_decisions: []
       sub_decisions: []
@@ -47,20 +53,20 @@ decisions:
   # Example:
   # Feature:
   #   - id: feature-001-profile-editing
-  #     decision: User profile editing capability. This feature currently constrains UI, API, and validation work across the app
+  #     decision: Users can edit their profile
   #     status: "⚠️Implementing"
   #     link: "records/feature-001-profile-editing.md"
   #     sub_decisions:
-  #       - id: feature-001-1-spec-fields
-  #         decision: Editable fields and validation rules. The API and form schema must agree on allowed fields before implementation
+  #       - id: feature-001-1-editable-fields
+  #         decision: The API and form may edit the same defined field set
   #         status: "⚠️Discussion Approved"
   #         sub_decisions: []
-  #       - id: feature-001-2-design-boundary
-  #         decision: Server and client responsibility boundary. Component structure and mutation flow depend on this boundary
+  #       - id: feature-001-2-owner-only
+  #         decision: Only the profile owner may submit profile edits
   #         status: "⚠️Implementing"
   #         sub_decisions: []
-  #       - id: feature-001-3-test-acceptance
-  #         decision: Acceptance coverage for success and rejection paths. The feature is incomplete unless valid updates succeed and invalid input is rejected
+  #       - id: feature-001-3-invalid-input
+  #         decision: Invalid profile input is rejected without changing stored data
   #         status: "⚠️Discussion Approved"
   #         sub_decisions: []
 

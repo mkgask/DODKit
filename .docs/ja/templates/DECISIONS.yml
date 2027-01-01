@@ -6,10 +6,15 @@
 # records/{discussion-id}.md は議論履歴専用です。
 # 更新が前提になる項目（status、残作業、後で更新するアクション項目）を置いてはいけません。
 # 決定契約は、現在の実装を拘束するときだけこのファイルに明示します。
-# 契約詳細が独立した有効ルールになる場合は、すべてのノードに同じフィールドを強制するのではなく、
-# 小さなサブ決定として追加します。
+# 契約の完全性は関連する決定集合全体で確保します。各ノードは1ルールに保ち、
+# 同じ契約チェックリストを各ノードへ追加する代わりに、独立拘束の詳細を小さなサブ決定へ分けます。
 
 version: "1.0"
+# 任意。同一プロジェクトの決定シャードを明示列挙します。ファイル名から自動探索しません。
+# DECISIONS.<area>.yml を使い、必要なら DECISIONS.<area>.<topic>.yml まで分割します。
+# decision_files:
+#   - DECISIONS.feature.yml
+#   - DECISIONS.infrastructure.yml
 decisions:
 
   # このカテゴリ名は、関連する決定事項をまとめる関心領域またはドメイン名に置き換えます。
@@ -33,13 +38,13 @@ decisions:
       status: "⚠️Discussion In Progress"
       # 任意。1つの議論から生まれた決定群であれば、その議論履歴ファイルを指します。
       link: "records/category-001-discussion-topic.md"
-      # 任意。契約詳細やルールが独立して有効になったときだけ子決定を追加します。
-      # 不変条件、非目標、受け入れ基準、失敗条件は、それ自体を個別参照する必要がある場合に限り
-      # サブ決定として表現します。
+      # 任意。独立して拘束力を持つルールや契約詳細ごとに子決定を追加します。
+      # 不変条件、非目標、受け入れ条件、失敗条件は例であり、各親に必須の集合ではありません。
+      # 親は全体意図だけに保ちます。
       # 例:
       # sub_decisions:
       #   - id: category-001-1-contract-detail
-      #     decision: 独立して有効な契約詳細と、その拘束理由を1つの文で書く
+      #     decision: 独立して拘束力を持つ1ルールを簡潔に書く
       #     status: "⚠️Discussion Approved"
       #     sub_decisions: []
       sub_decisions: []
@@ -47,20 +52,20 @@ decisions:
   # 例:
   # Feature:
   #   - id: feature-001-profile-editing
-  #     decision: ユーザープロフィール編集機能。この機能が現在の UI、API、バリデーション実装を横断して拘束している
+  #     decision: ユーザーは自分のプロフィールを編集できる
   #     status: "⚠️Implementing"
   #     link: "records/feature-001-profile-editing.md"
   #     sub_decisions:
-  #       - id: feature-001-1-spec-fields
-  #         decision: 編集可能項目とバリデーション規則。実装前に API とフォームスキーマで許可項目を一致させる必要がある
+  #       - id: feature-001-1-editable-fields
+  #         decision: API とフォームは同じ定義済みフィールド集合を編集できる
   #         status: "⚠️Discussion Approved"
   #         sub_decisions: []
-  #       - id: feature-001-2-design-boundary
-  #         decision: サーバーとクライアントの責務境界。コンポーネント構成と更新フローがこの境界に依存する
+  #       - id: feature-001-2-owner-only
+  #         decision: プロフィール所有者だけが編集を送信できる
   #         status: "⚠️Implementing"
   #         sub_decisions: []
-  #       - id: feature-001-3-test-acceptance
-  #         decision: 正常系と拒否系の受け入れテスト範囲。正しい更新成功と不正入力拒否を検証しない限り、この機能は完了と見なせない
+  #       - id: feature-001-3-invalid-input
+  #         decision: 不正なプロフィール入力は保存データを変更せず拒否する
   #         status: "⚠️Discussion Approved"
   #         sub_decisions: []
 

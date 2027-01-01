@@ -247,6 +247,10 @@ decisions:
           decision: 各 decision を独立して拘束力を持つ最小単位に分解し、各ノードを簡潔な1ルールに保つ。サブ決定の個数と入れ子の深さに固定上限を設けない。別々の拘束条件をまとめたり、階層に恣意的な上限を設けたりした場合は昇格を不合格とする。
           status: "✅️Implementation Approved"
           link: "records/agent-016-decision-granularity.md"
+        - id: agent-010-2-lightweight-contract-decomposition
+          decision: 決定契約の完全性は関連する決定集合全体で確保し、すべての詳細を1ノードへ詰め込まない。不変条件、非目標、受け入れ条件、失敗条件は起こり得る契約上の関心の例として扱い、独立して拘束力を持つルールがある場合は簡潔な独立ノードまたはサブ決定として昇格する。親ノードは全体意図だけを持ち、子ルールを重複させない。
+          status: "✅️Implementation Approved"
+          link: "records/agent-016-decision-granularity.md"
 
     - id: agent-013-discussion-record-boundaries
       decision: 各 DOD discussion record を1つのまとまった意思決定テーマに絞り、record template と discussion skill に明示的な分割指示を加える. 独立した意思決定の境界、または記録が実務上のサイズ目安に達した時点で新しい discussion ID を使い、追記専用履歴と前の記録への参照を保つ。
@@ -283,7 +287,7 @@ decisions:
           status: "✅️Implementation Approved"
 
     - id: agent-012-decision-file-scope-and-hierarchy
-      decision: ルートの DECISIONS.yml をプロジェクト全体の基準として維持し、将来の入れ子の DECISIONS.yml は各ディレクトリ配下への追加制約としてのみ許可する. 適用対象の決定はルートから最も近い祖先までを解決し、コンポーネント横断の制約はルートに置く. 親子の衝突は明示的に報告し、対話実行ではユーザーに質問し、非対話実行ではスコープ関係が明確な場合に警告を出して子を優先する. 解決不能な曖昧性は検証失敗にする。
+      decision: root DECISIONS.yml をプロジェクト全体の entrypoint と基準として維持する. root から同一プロジェクトの DECISIONS.*.yml カテゴリ shard を明示列挙できる一方、将来の入れ子 DECISIONS.yml はサブツリーへの追加制約に留める. ディレクトリ構成からファイルを暗黙に有効化せず、解決済み集合は明示的な衝突処理を伴う完全かつ曖昧さのない状態に保つ。
       status: "✅️Implementation Approved"
       link: "records/agent-012-decision-file-scope-and-hierarchy.md"
       sub_decisions:
@@ -302,6 +306,14 @@ decisions:
         - id: agent-012-5-actionable-conflict-resolution
           decision: 適用対象のファイルパス、決定 ID、衝突した制約、選択したフォールバックを報告する. 対話実行では明確な親子衝突の解消方法をユーザーに質問し、非対話実行では警告を出して狭いスコープの子決定を適用し継続する. 同一スコープまたはその他の曖昧な衝突は自動解決しない。
           status: "✅️Implementation Approved"
+        - id: agent-012-6-explicit-category-shards
+          decision: root DECISIONS.yml が、同一プロジェクト内のカテゴリ別シャードを DECISIONS.<area>.yml という名前で明示列挙できるようにし、必要なら DECISIONS.<area>.<topic>.yml まで分割できるようにする. root DECISIONS.yml を entrypoint とし、ファイル名やディレクトリ構成からシャードを推測または自動探索しない。
+          status: "✅️Implementation Approved"
+          link: "records/agent-012-decision-file-scope-and-hierarchy.md"
+        - id: agent-012-7-shard-validation
+          decision: 明示列挙されたシャードは、別の有効な決定でスコープ上の意味を与えない限り、1つのプロジェクト全体の決定集合として解決する. 列挙された全ファイルの存在、集合全体での decision ID 一意性、同一スコープ競合の失敗を検証し、この任意のシャード規約を保留中のディレクトリスコープ階層実行とは分離する。
+          status: "✅️Implementation Approved"
+          link: "records/agent-012-decision-file-scope-and-hierarchy.md"
 
     - id: agent-014-decision-document-ownership
       decision: プロジェクト固有の DOD 実装拘束条件は適用対象の DECISIONS.yml を正本として保ち、その決定文を運用文書や説明文書に重複させない. 理由は records に置き、他文書は固有の内容が必要な場合だけ変更する。
